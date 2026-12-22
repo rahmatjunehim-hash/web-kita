@@ -419,3 +419,301 @@
     display: none;
   }
 }
+
+/* Local light changes the illustration independently of the editor theme. */
+.lakeWorld[data-period='pagi'] {
+  background: linear-gradient(#9fc6e6 0%, #ffccba 34%, #ffe3a4 59%, #90c3bf);
+}
+[data-period='pagi'] .skyLayer {
+  background: radial-gradient(ellipse at var(--sun) 70%, #ffedaa, transparent 46%);
+}
+[data-period='pagi'] .solar {
+  top: 43%;
+  height: 44%;
+  background: linear-gradient(#fff8bf, #ff9961);
+  box-shadow: 0 0 42px #ffc270;
+}
+[data-period='pagi'] .water {
+  background: linear-gradient(#ffcfab, #8fbbc0 39%, #477f95);
+}
+[data-period='pagi'] .ridges {
+  filter: hue-rotate(31deg) saturate(0.74);
+}
+[data-period='pagi'] .shore {
+  fill: #2c5f6d;
+}
+[data-period='pagi'] .cloudBank {
+  opacity: 0.82;
+}
+.lakeWorld[data-period='siang'] {
+  background: linear-gradient(#78c6f8, #cbf3fb 51%, #eff9e9);
+}
+[data-period='siang'] .skyLayer {
+  background: radial-gradient(ellipse at var(--sun) 32%, #fffcddaa, transparent 38%);
+}
+[data-period='siang'] .solar {
+  top: 13%;
+  height: 31%;
+  background: linear-gradient(#fffef3, #ffdf85);
+  box-shadow: 0 0 32px #fff9c6;
+}
+[data-period='siang'] .water {
+  background: linear-gradient(#7ad7dc, #40abc0 56%, #29768e);
+}
+[data-period='siang'] .cloudBank {
+  background:
+    radial-gradient(ellipse 8% 6% at 37% 31%, #ffffffdd 30%, transparent 99%),
+    radial-gradient(ellipse 13% 3% at 39% 35%, #ffffffdf 44%, transparent 100%),
+    radial-gradient(ellipse 10% 4% at 67% 25%, #ffffffca 43%, transparent 99%),
+    radial-gradient(ellipse 16% 2% at 63% 29%, #ffffffdf 50%, transparent 98%),
+    radial-gradient(ellipse 12% 3% at 78% 9%, #fff9, transparent);
+}
+.lakeWorld[data-period='sore'] {
+  background: linear-gradient(#8e83c2, #ff997e 37%, #ffbb74 57%, #d4787e);
+}
+[data-period='sore'] .skyLayer {
+  background: radial-gradient(ellipse at var(--sun) 64%, #ffdc89, transparent 50%);
+}
+[data-period='sore'] .solar {
+  top: 30%;
+  height: 53%;
+  background: linear-gradient(#fff6b4, #ff8648);
+  box-shadow: 0 0 34px #ffb863;
+}
+[data-period='sore'] .water {
+  background: linear-gradient(#ffad6e, #be727b 48%, #60527d);
+}
+[data-period='sore'] .ridges {
+  filter: hue-rotate(104deg) saturate(0.75) brightness(0.8);
+}
+[data-period='sore'] .shore {
+  fill: #493e63;
+}
+[data-period='sore'] .cloudBank {
+  opacity: 0.65;
+}
+[data-period='sore'] .birds {
+  color: #55354e;
+}
+.panorama[data-period='sore']:after {
+  background: linear-gradient(125deg, #ffe9dacc 3%, #ffeadd8f 33%, transparent 61%);
+}
+
+.lakeWorld[data-period='malam'] {
+  background: linear-gradient(#08152f, #193666 38%, #6571ad 66%, #16385d);
+}
+[data-period='malam'] .skyLayer {
+  background: radial-gradient(ellipse at var(--sun) 28%, #6488c44d, transparent 46%);
+}
+[data-period='malam'] .solar {
+  top: 15%;
+  height: 32%;
+  background:
+    radial-gradient(circle at 33% 36%, #cbdcf080 0 8%, transparent 9%),
+    radial-gradient(circle at 66% 70%, #bed2ee66 0 12%, transparent 13%),
+    radial-gradient(circle at 49% 54%, #bfd6ef60 0 5%, transparent 6%),
+    radial-gradient(circle at 38% 33%, #fffef0, #e5f4ff 60%, #aecff6);
+  box-shadow:
+    0 0 0 5px #dcecff13,
+    0 0 0 13px #c7e1ff0a,
+    0 0 42px #bcddff88;
+}
+[data-period='malam'] .water {
+  background: linear-gradient(#547baa, #244765 47%, #0d2548);
+}
+[data-period='malam'] .sunTrail {
+  background: repeating-linear-gradient(
+    175deg,
+    transparent 0 6px,
+    #e1f5ffcc 6px 8px,
+    transparent 8px 11px
+  );
+}
+[data-period='malam'] .currentBand {
+  filter: brightness(0.65) saturate(0.45);
+}
+[data-period='malam'] .ridges {
+  filter: hue-rotate(54deg) saturate(1.28) brightness(0.5);
+}
+[data-period='malam'] .shore {
+  fill: #091c37;
+}
+[data-period='malam'] .birds {
+  display: none;
+}
+[data-period='malam'] .cloudBank {
+  opacity: 0.12;
+}
+[data-period='malam'] .vessel {
+  filter: brightness(0.86) saturate(0.65);
+}
+[data-period='malam'] .wake {
+  opacity: 0.5;
+}
+[data-period='malam'] .sailer:after {
+  content: '';
+  position: absolute;
+  left: calc(var(--size) * 0.5);
+  bottom: calc(var(--size) * 0.99);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff4b3;
+  box-shadow: 0 0 7px 3px #ffaf52b0;
+}
+.starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.starfield i {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(circle at 17px 21px, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 81px 62px, #e7f4ff 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 144px 36px, #ffedc9 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 128px 113px, #f5fbff 0 0.6px, transparent 1.2px),
+    radial-gradient(circle at 39px 95px, #c7ebff 0 0.7px, transparent 1.3px);
+  background-size:
+    143px 101px,
+    169px 119px,
+    271px 174px,
+    164px 123px,
+    207px 190px;
+}
+.starfield i + i {
+  scale: 0.92;
+  rotate: 9deg;
+  opacity: 0.5;
+  background-position: 52px 40px;
+}
+.shootingStar {
+  position: absolute;
+  width: 86px;
+  height: 1.5px;
+  top: 6%;
+  left: 55%;
+  rotate: -31deg;
+  background: linear-gradient(90deg, #fff, transparent);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .starfield i {
+    animation:
+      stardrift 21s linear infinite alternate,
+      shimmer 3.4s ease-in-out infinite alternate;
+  }
+  .starfield i + i {
+    animation-duration: 32s, 4.9s;
+    animation-delay:
+      -14s,
+      -3.8s;
+    animation-direction: alternate-reverse;
+  }
+  .shootingStar {
+    animation: meteor 12s -9s linear infinite;
+  }
+  @keyframes stardrift {
+    from {
+      transform: translate3d(-4%, 0, 0);
+    }
+    to {
+      transform: translate3d(7%, 6%, 0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes meteor {
+    0%,
+    82% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    84% {
+      opacity: 1;
+    }
+    92%,
+    100% {
+      transform: translateX(-208px);
+      opacity: 0;
+    }
+  }
+}
+.lakeWorld[data-period='malam']:after {
+  background: linear-gradient(90deg, #091d38cf, transparent 72%);
+}
+.panorama[data-period='malam']:after {
+  background: linear-gradient(115deg, #07172c77, transparent 60%);
+}
+.entry:has([data-period='malam']) :is(.brand, .invitation h1, .invitation em, .invitation p) {
+  color: #f6faff;
+  text-shadow: 0 1px 12px #08153080;
+}
+.entry:has([data-period='malam']) .invitation em {
+  color: #b8f4ec;
+}
+.entry:has([data-period='malam']) .entryTop > .sceneControl,
+.entry:has([data-period='malam']) .entryTop > [aria-haspopup] {
+  background: #102846ad;
+  color: white;
+  border-color: #bddeff70;
+}
+.banner:has([data-period='malam']) .inside {
+  background: linear-gradient(90deg, #07162a9e, transparent 78%);
+  color: #f5f9ff;
+}
+.banner:has([data-period='malam']) .inside :is(h1, .eyebrow, p) {
+  color: #f6faff;
+}
+.banner:has([data-period='malam']) .jump {
+  background: #132c4abb;
+  border-color: #aecce766;
+}
+.banner:has([data-period='malam']) .inside:before {
+  background: none;
+}
+.banner:has([data-period='malam']) .inside button:not(.primary) {
+  color: white;
+}
+@media (max-width: 840px) {
+  .panorama[data-period='siang'] .solar {
+    top: 24%;
+    height: 17%;
+  }
+  .panorama[data-period='pagi'] .solar,
+  .panorama[data-period='sore'] .solar {
+    top: 51%;
+    height: 24%;
+  }
+  .panorama[data-period='malam'] .solar {
+    top: 21%;
+    height: 17%;
+  }
+  .panorama[data-period='malam'] {
+    --sun: 78%;
+  }
+  .panorama[data-period='sore']:after {
+    background: linear-gradient(#ffe9ea87, #ffe6d984 38%, transparent 59%);
+  }
+  .panorama[data-period='siang']:after {
+    background: linear-gradient(#effffb60, transparent 60%);
+  }
+}
+@media (max-width: 840px) and (max-height: 790px) {
+  .panorama[data-period='malam'],
+  .panorama[data-period='siang'] {
+    --sun: 89%;
+  }
+  .panorama[data-period='malam'] .solar,
+  .panorama[data-period='siang'] .solar {
+    top: 26%;
+    height: 13%;
+  }
+}

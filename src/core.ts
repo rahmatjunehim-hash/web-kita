@@ -1,4 +1,6 @@
 export const id = () => crypto.randomUUID()
+export const dayPeriod = (hour: number) =>
+  hour < 5 || hour >= 18 ? 'malam' : hour < 10 ? 'pagi' : hour < 16 ? 'siang' : 'sore'
 export const iso = (d = new Date()) =>
   [
     d.getFullYear(),

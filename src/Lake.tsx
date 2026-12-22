@@ -1,4 +1,16 @@
 import { memo, useLayoutEffect, useRef } from 'react'
+import { usePeriod } from './localTime'
+
+// Two tiny repeating textures move independently without a per-star render loop.
+function Starfield() {
+  return (
+    <div className="starfield">
+      <i />
+      <i />
+      <span className="shootingStar" />
+    </div>
+  )
+}
 
 // Stable patterns avoid rebuilding dozens of highlights during editor updates.
 function ripples(band: number) {
@@ -62,6 +74,7 @@ export const Lake = memo(function Lake({
   paused?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const period = usePeriod()
   const stopped = full ? paused : localStorage.scenePaused === 'yes'
   useLayoutEffect(() => {
     const root = ref.current!,
@@ -143,10 +156,12 @@ export const Lake = memo(function Lake({
   return (
     <div
       ref={ref}
+      data-period={period}
       className={'lakeWorld ' + (full ? 'panorama' : 'scene') + (stopped ? ' still' : '')}
       aria-hidden="true"
     >
       <div className="skyLayer">
+        {period === 'malam' && <Starfield />}
         <div className="solar" />
         <div className="cloudBank" />
         <div className="cloudBank far" />

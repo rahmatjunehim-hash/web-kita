@@ -2,12 +2,30 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { empty, valid, newNote, decode, normalize, monday, shift, share } from './src/core.ts'
 import { analyze } from './src/insights.ts'
+import { dayPeriod } from './src/core.ts'
+test('Local sky and greeting share all four time boundaries', () => {
+  assert.deepEqual([0, 4, 5, 9, 10, 15, 16, 17, 18, 23].map(dayPeriod), [
+    'malam',
+    'malam',
+    'pagi',
+    'pagi',
+    'siang',
+    'siang',
+    'sore',
+    'sore',
+    'malam',
+    'malam',
+  ])
+})
 import { excel } from './src/export.ts'
 import Excel from 'exceljs'
 test('tanggal lokal, minggu lintas tahun dan tanggal ambigu', async () => {
   assert.equal(shift('2024-02-28', 1), '2024-02-29')
   assert.equal(monday('2027-01-01'), '2026-12-28')
-  assert.equal((await decode('kemarin.txt', 'Note hari ini\nRapat 3 November 2026', 'test')).date, '')
+  assert.equal(
+    (await decode('kemarin.txt', 'Note hari ini\nRapat 3 November 2026', 'test')).date,
+    '',
+  )
   assert.equal((await decode('23 Oktober 2026.txt', 'Note 24 Oktober 2026', 'test')).date, '')
   assert.equal((await decode('tanggal.txt', 'Note 31 Februari 2026', 'test')).date, '')
 })
@@ -49,8 +67,8 @@ test('cadangan versi 1 dan validasi', () => {
   assert.ok(!valid({ ...data, tasks: [{}] }))
 })
 test('Profile is optional and accepts local JPEG photos only', () => {
-  const profile = {name:'Test', bio:'Journal', city:'Solo', birthday:'2000-02-29', photo:''}
-  assert.ok(valid({...empty(), profile}))
-  assert.ok(!valid({...empty(), profile:{...profile, birthday:'2021-02-29'}}))
-  assert.ok(!valid({...empty(), profile:{...profile, photo:'https://example.org/pic'}}))
+  const profile = { name: 'Test', bio: 'Journal', city: 'Solo', birthday: '2000-02-29', photo: '' }
+  assert.ok(valid({ ...empty(), profile }))
+  assert.ok(!valid({ ...empty(), profile: { ...profile, birthday: '2021-02-29' } }))
+  assert.ok(!valid({ ...empty(), profile: { ...profile, photo: 'https://example.org/pic' } }))
 })

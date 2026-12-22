@@ -1,4 +1,5 @@
 import { Lake } from './Lake'
+import { useToday } from './localTime'
 import { useRef, useState } from 'react'
 import {
   LockKeyhole,
@@ -35,6 +36,7 @@ const guide = [
   ],
 ]
 export function Login() {
+  const today = useToday()
   const help = useRef<HTMLDialogElement>(null)
   const [paused, pause] = useState(() => localStorage.scenePaused === 'yes')
   const [busy, set] = useState(false),
@@ -63,7 +65,11 @@ export function Login() {
         </button>
       </div>
       <section className="invitation">
-        <p>{new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(new Date())}</p>
+        <p>
+          {new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(
+            new Date(today + 'T12:00:00'),
+          )}
+        </p>
         <h1>
           Apa yang ingin
           <br />

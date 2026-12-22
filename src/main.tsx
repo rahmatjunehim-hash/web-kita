@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { usePeriod, useToday } from './localTime'
 import { Avatar, ProfileForm, DockIcon } from './Profile'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import {
@@ -54,7 +55,6 @@ import {
   MessageSquareText,
 } from 'lucide-react'
 import {
-  iso,
   shift,
   monday,
   fmt,
@@ -101,7 +101,6 @@ const defaultName = import.meta.env.VITE_DISPLAY_NAME || 'Pemilik'
 const dock = [0, 2, 1, 3, 4]
 const pages = ['Jurnal', 'Kalender', 'Semua catatan', 'Tindak lanjut', 'Rekap', 'Pengaturan']
 const icons = [NotebookPen, CalendarDays, Files, ListChecks, ChartNoAxesColumn, Settings2]
-const hour = () => new Date().getHours()
 const select = (val: string, opts: string[], fn: (v: string) => void, label: string) => (
   <select aria-label={label} value={val} onChange={(e) => fn(e.target.value)}>
     {opts.map((k) => (
@@ -133,7 +132,7 @@ function App({ initial }: { initial: Data }) {
     setData(next)
     queue(next)
   }
-  const [today, clock] = useState(iso()),
+  const today = useToday(),
     [date, setDate] = useState(today),
     [page, setPage] = useState(0),
     [modal, show] = useState(''),
@@ -210,8 +209,6 @@ function App({ initial }: { initial: Data }) {
         notify('Jurnal diperbarui dari perangkat lain')
       })
     else listen(setSaved)
-    const timer = setInterval(() => clock(iso()), 30000)
-    return () => clearInterval(timer)
   }, [])
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -578,7 +575,7 @@ function App({ initial }: { initial: Data }) {
     })
   }
   const week = monday(date)
-  const greeting = hour() < 11 ? 'pagi' : hour() < 15 ? 'siang' : hour() < 18 ? 'sore' : 'malam'
+  const greeting = usePeriod()
   const notToday = date !== today
   const journal = page === 0 && (
     <>
