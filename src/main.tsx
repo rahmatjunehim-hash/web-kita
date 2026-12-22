@@ -89,6 +89,7 @@ import {
   recoverDrafts,
 } from './cloud'
 import { Login } from './Login'
+import { Welcome } from './Welcome'
 import { JournalLoading } from './JournalLoading'
 import { backup, txt, excel, download } from './export'
 import { Calendar, Modal, days, Scenery, Landing } from './components'
@@ -103,7 +104,6 @@ const takeServer = onlineJournal ? reloadCloud : takeLocal
 const defaultName = import.meta.env.VITE_DISPLAY_NAME || 'Pemilik'
 const dock = [0, 2, 1, 3, 4]
 const pages = ['Jurnal', 'Kalender', 'Semua catatan', 'Tindak lanjut', 'Rekap', 'Pengaturan']
-const icons = [NotebookPen, CalendarDays, Files, ListChecks, ChartNoAxesColumn, Settings2]
 const select = (val: string, opts: string[], fn: (v: string) => void, label: string) => (
   <select aria-label={label} value={val} onChange={(e) => fn(e.target.value)}>
     {opts.map((k) => (
@@ -1684,7 +1684,6 @@ function App({ initial }: { initial: Data }) {
       </>
     )
   const navigation = (i: number, mobile = false) => {
-    const I = icons[i]
     return (
       <button
         key={i}
@@ -1693,7 +1692,7 @@ function App({ initial }: { initial: Data }) {
         className={page === i && (i !== 2 || tag === 'Semua proyek') ? 'active' : ''}
         onClick={() => (i === 2 ? library() : i === 0 ? go(today) : nav(i))}
       >
-        {mobile ? <DockIcon index={i} /> : <I />}
+        <DockIcon index={i} />
         <span>{mobile && i === 2 ? 'Arsip' : mobile && i === 3 ? 'Tugas' : pages[i]}</span>
         {i === 2 && <small>{notes.length}</small>}
         {i === 3 && opened.length > 0 && <small>{opened.length}</small>}
@@ -1702,7 +1701,7 @@ function App({ initial }: { initial: Data }) {
   }
   if (atWelcome) {
     return (
-      <Login
+      <Welcome
         profile={data.profile || { name: ownerName, bio: '', city: '', birthday: '', photo: '' }}
         openJournal={() => {
           history.replaceState(null, '', location.pathname + location.search)

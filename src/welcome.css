@@ -52,3 +52,54 @@
 @media (prefers-reduced-motion: reduce) {
   .journalLoading, .loadingDots, .shell, .entry { animation: none; }
 }
+.welcomeScreen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #103e39;
+}
+.welcomePanel {
+  position: relative;
+  width: min(100%, 410px);
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid #ffffffd9;
+  border-radius: 28px;
+  background: #f2f9f4ed;
+  box-shadow: 0 18px 55px #123d3829;
+  backdrop-filter: blur(16px);
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  --soft: #dceee7;
+  --teal: #10685a;
+}
+.welcomeMark { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+.welcomePanel .avatar { width: 62px; height: 62px; font-size: 26px; }
+.welcomePanel h1, .welcomePanel p { margin: 0; }
+.welcomePanel h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -.045em; }
+.welcomeEyebrow { font-size: 12px; font-weight: 650; color: #427269; }
+.welcomeActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dockArt { display: inline-grid; place-items: center; flex: none; }
+.shell aside nav:not(.projects) button { --tone: #087566; --shine: #83d9c1; }
+.shell aside nav button:has(.art1) { --tone: #2955c7; --shine: #9acaff; }
+.shell aside nav button:has(.art2) { --tone: #99600b; --shine: #ffd175; }
+.shell aside nav button:has(.art3) { --tone: #763db0; --shine: #c89bf2; }
+.shell aside nav button:has(.art4) { --tone: #b83e38; --shine: #ffaaa2; }
+.shell aside nav button:has(.art5) { --tone: #526779; --shine: #a8c4da; }
+.shell aside .dockArt { width: 24px; height: 24px; }
+.shell aside .dockArt svg { width: 22px; height: 22px; }
+.shell aside nav button:not([aria-current]) .dockArt { color: var(--muted); }
+.shell aside nav button[aria-current] .dockArt { color: var(--tone); }
+.shell aside nav button[aria-current] .wash { fill: color-mix(in srgb, var(--shine) 50%, transparent); }
+[data-theme='dark'] .shell aside nav button[aria-current] .dockArt { color: var(--shine); }
+@media (prefers-reduced-motion: no-preference) {
+  .shell aside nav button[aria-current] .dockArt { animation: iconSettle 180ms ease-out; }
+  .shell .content[data-direction] { --enter-x: 10px; --enter-y: 0px; animation: journalPageIn 180ms ease-out both; }
+  .shell .content[data-direction='-1'] { --enter-x: -10px; }
+  @keyframes iconSettle { from { transform: scale(.88); } to { transform: scale(1); } }
+  @keyframes journalPageIn { from { opacity: .8; transform: translateX(var(--enter-x)); } to { opacity: 1; transform: translateX(0); } }
+}

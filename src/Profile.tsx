@@ -194,6 +194,10 @@ const art = [
     <rect x="10" y="3" width="4" height="18" rx="2" className="wash" />
     <rect x="17" y="8" width="4" height="13" rx="2" className="wash" />
   </>,
+  <>
+    <path className="wash" d="m9.4 3-.7 2.1-2 .9-2-.9L2.8 8.4l1.7 1.5v2.3l-1.7 1.5L4.7 17l2-.9 2 .9.7 2.2h4.1l.7-2.2 2-.9 2 .9 1.9-3.3-1.7-1.5V9.9l1.7-1.5-1.9-3.3-2 .9-2-.9L13.5 3z" />
+    <circle cx="11.5" cy="11" r="3.2" className="accentLine" />
+  </>,
 ]
 export function DockIcon({ index }: { index: number }) {
   return (
