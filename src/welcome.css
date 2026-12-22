@@ -30,21 +30,7 @@
 }
 .entry .journalBrand { font-size: inherit; }
 .welcomeProfile .avatar { width: 64px; height: 64px; font-size: 26px; }
-.journalLoading {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  background: #edf7f2;
-  color: #11675c;
-  font: 600 24px system-ui, sans-serif;
-  letter-spacing: -.05em;
-  animation: journalAppear .18s ease-out both;
-}
-.loadingDots { display: inline-block; animation: journalPulse 1s ease-in-out infinite alternate; }
 @keyframes journalAppear { from { opacity: 0; } to { opacity: 1; } }
-@keyframes journalPulse { from { opacity: .35; } to { opacity: 1; } }
 .shell, .entry { animation: journalAppear .22s ease-out; }
 @media (max-width: 840px) {
   .mobileBrand { display: inline-flex; }

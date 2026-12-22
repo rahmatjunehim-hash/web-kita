@@ -6,9 +6,46 @@
     <meta name="theme-color" content="#edf7f2" />
     <title>Iseeyou • Jurnal pribadi</title>
     <link rel="icon" href="/icon.svg" />
+    <style>
+      .journalLoading {
+        position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+        background: #edf7f2; color: #11675c; font: 600 24px system-ui, sans-serif;
+        letter-spacing: -.05em;
+      }
+      .journalLoadingContent { display: grid; justify-items: center; gap: 20px; }
+      .journalBook { position: relative; width: 68px; height: 44px; perspective: 240px; }
+      .journalBook i {
+        position: absolute; top: 3px; width: 32px; height: 36px; box-sizing: border-box;
+        border: 1px solid #408b79; background-color: #fbfff9;
+        background-image: repeating-linear-gradient(transparent 0 6px, #85b5a44d 6px 7px);
+        background-size: 20px 25px; background-repeat: no-repeat; background-position: center;
+      }
+      .journalBook .bookLeft { left: 2px; border-radius: 5px 1px 2px 5px; transform: skewY(7deg); }
+      .journalBook .bookRight { right: 2px; border-radius: 1px 5px 5px 2px; transform: skewY(-7deg); }
+      .journalBook .bookTurn {
+        left: 34px; border-radius: 1px 5px 5px 2px; transform-origin: left center;
+        backface-visibility: hidden; animation: pageTurn 1.8s ease-in-out infinite;
+      }
+      .loadingDots { display: inline-block; animation: dotGlow 1s ease-in-out infinite alternate; }
+      @keyframes pageTurn {
+        0%, 15% { transform: skewY(-7deg) rotateY(0deg); }
+        65%, 100% { transform: skewY(7deg) rotateY(-180deg); }
+      }
+      @keyframes dotGlow { from { opacity: .4; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .journalBook .bookTurn, .loadingDots { animation: none; }
+      }
+    </style>
   </head>
   <body style="margin: 0">
-    <div id="root"><div role="status" style="min-height:100dvh;display:grid;place-items:center;background:#edf7f2;color:#11675c;font:600 24px system-ui;letter-spacing:-.05em">Journal...</div></div>
+    <div id="root">
+      <div class="journalLoading" role="status" aria-live="polite">
+        <div class="journalLoadingContent">
+          <div class="journalBook" aria-hidden="true"><i class="bookLeft"></i><i class="bookRight"></i><i class="bookTurn"></i></div>
+          <span>Journal<span class="loadingDots">...</span></span>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
