@@ -45,8 +45,20 @@ export function merge(base: Data, local: Data, remote: Data): Data | null {
       'aliases',
       'lastBackup',
       'profile',
+      'reviewStart',
     ] as const)
       Object.assign(out, { [k]: choose(base[k], local[k], remote[k]) })
+    const checks: Record<string, string> = {}
+    for (const k of new Set([
+      ...Object.keys(base.weeklyChecks || {}),
+      ...Object.keys(local.weeklyChecks || {}),
+      ...Object.keys(remote.weeklyChecks || {}),
+    ])) {
+      const value = choose(base.weeklyChecks?.[k], local.weeklyChecks?.[k], remote.weeklyChecks?.[k])
+      if (value !== undefined) checks[k] = value
+    }
+    if (Object.keys(checks).length || base.weeklyChecks || local.weeklyChecks || remote.weeklyChecks)
+      out.weeklyChecks = checks
     return out
   } catch {
     return null

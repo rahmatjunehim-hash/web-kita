@@ -91,6 +91,8 @@ import {
 import { Login } from './Login'
 import { Welcome } from './Welcome'
 import { JournalLoading } from './JournalLoading'
+import { DashboardClock } from './DashboardClock'
+import { WeeklyChecklist } from './WeeklyChecklist'
 import { backup, txt, excel, download } from './export'
 import { Calendar, Modal, days, Scenery, Landing } from './components'
 import { Review } from './review'
@@ -667,6 +669,7 @@ function App({ initial }: { initial: Data }) {
               Hari ini
             </button>
           </div>
+          <WeeklyChecklist data={data} notes={notes} tasks={tasks} update={update} open={open} />
         </>
       )}
       <div className="columns">
@@ -1774,6 +1777,7 @@ function App({ initial }: { initial: Data }) {
             </button>
             <span className="divider" />
             <strong>{pages[page]}</strong>
+            <DashboardClock />
           </div>
           <div className="flex actions">
             {page === 0 && date !== today && (

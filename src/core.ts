@@ -79,6 +79,8 @@ export type Data = {
   goal: string
   goals?: Record<string, string>
   drafts?: Record<string, string>
+  weeklyChecks?: Record<string, string>
+  reviewStart?: string
   aliases: string
   queries: string[]
   lastBackup?: string
@@ -235,6 +237,8 @@ export function valid(d: any): d is Data {
           /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(d.profile.photo)))) &&
     dict(d.drafts) &&
     dict(d.goals) &&
+    dict(d.weeklyChecks) &&
+    (d.reviewStart === undefined || calendar(d.reviewStart)) &&
     list(d.notes, ['date', 'body', 'title', 'kind', 'tag']) &&
     list(d.tasks, ['state', 'date', 'text', 'due', 'person', 'tag']) &&
     list(d.reports, ['start', 'end', 'text', 'created']) &&

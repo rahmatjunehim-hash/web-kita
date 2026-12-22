@@ -3,6 +3,29 @@ import assert from 'node:assert/strict'
 import { empty, valid, newNote, decode, normalize, monday, shift, share } from './src/core.ts'
 import { analyze } from './src/insights.ts'
 import { dayPeriod } from './src/core.ts'
+import { daysUntilWeekEnd, reviewed, reviewChecks, weekEnd } from './src/weekly.ts'
+import { merge } from './src/merge.ts'
+test('Review mingguan mengikuti Minggu dan H-3', () => {
+  assert.equal(weekEnd('2026-12-24'), '2026-12-27')
+  assert.equal(daysUntilWeekEnd('2026-12-24'), 3)
+  assert.equal(daysUntilWeekEnd('2026-12-27'), 0)
+})
+test('Catatan lama selesai, catatan baru dan perubahan perlu ditinjau', () => {
+  const d = { ...empty(), reviewStart: '2026-12-21' }
+  const old = { ...newNote('2026-12-20'), updated: 1 }
+  const fresh = { ...newNote('2026-12-22'), updated: 2 }
+  assert.equal(reviewed(old, d), true)
+  assert.equal(reviewed(fresh, d), false)
+  const checked = { ...d, weeklyChecks: reviewChecks([fresh], d, true) }
+  assert.equal(reviewed(fresh, checked), true)
+  assert.equal(reviewed({ ...fresh, updated: 3 }, checked), false)
+  assert.equal(reviewed(old, { ...d, weeklyChecks: reviewChecks([old], d, false) }), false)
+})
+test('Centang dari dua perangkat untuk catatan berbeda dapat digabung', () => {
+  const base = empty()
+  const result = merge(base, { ...base, weeklyChecks: { a: '1' } }, { ...base, weeklyChecks: { b: '2' } })
+  assert.deepEqual(result.weeklyChecks, { a: '1', b: '2' })
+})
 test('Local sky and greeting share all four time boundaries', () => {
   assert.deepEqual([0, 4, 5, 9, 10, 15, 16, 17, 18, 23].map(dayPeriod), [
     'malam',
