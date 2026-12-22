@@ -1,22 +1,9 @@
 import { writeFileSync } from 'node:fs'
 let seed = 42
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+// Only the forested ridges are static. Lake.tsx draws the sky, water and wildlife.
 let art =
-  '<svg viewBox="0 0 1260 270" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9ebe7"/><stop offset=".68" stop-color="#fff1d1"/><stop offset="1" stop-color="#9bc9bf"/></linearGradient><linearGradient id="fade"><stop stop-color="#e6f1eb"/><stop offset=".26" stop-color="#e6f1eb" stop-opacity=".97"/><stop offset=".60" stop-color="#e6f1eb" stop-opacity="0"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="1260" height="270" fill="url(#sky)"/><circle cx="908" cy="93" r="46" fill="#f6af64"/>'
-for (let i = 0; i < 27; i++) {
-  const x = 430 + rnd() * 900,
-    y = 20 + rnd() * 120
-  art +=
-    '<ellipse opacity=".34" cx="' +
-    ~~x +
-    '" cy="' +
-    ~~y +
-    '" rx="' +
-    ~~(20 + rnd() * 150) +
-    '" ry="' +
-    (1 + rnd() * 3).toFixed(1) +
-    '" fill="#fff9e7"/>'
-}
+  '<svg viewBox="505 0 730 193" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
 function hill(points, fill, bottom, rough, trees = 0) {
   let d = '',
     forest = '',
@@ -134,74 +121,4 @@ hill(
   1,
   0.55,
 )
-art += '<path fill="#acd4c9" d="M0 193H1260V270H0Z"/>'
-for (let i = 0; i < 270; i++) {
-  let x = 500 + rnd() * 770,
-    y = rnd() * 80,
-    w = 4 + rnd() * 84
-  art +=
-    '<path d="M' +
-    ~~x +
-    ' ' +
-    ~~(193 + y) +
-    'h' +
-    ~~w +
-    '" stroke="' +
-    (Math.abs(x + w / 2 - 908) < 72 ? '#fff0bb' : rnd() > 0.4 ? '#e6f3dc' : '#56948f') +
-    '" opacity="' +
-    (rnd() * 0.65).toFixed(1) +
-    '"/>'
-}
-hill(
-  [
-    [0, 130],
-    [490, 140],
-    [643, 180],
-    [707, 204],
-    [812, 222],
-    [930, 233],
-    [1020, 213],
-    [1180, 178],
-    [1260, 127],
-  ],
-  '#24645f',
-  217,
-  0.9,
-  1,
-)
-hill(
-  [
-    [0, 156],
-    [500, 177],
-    [624, 217],
-    [788, 270],
-    [942, 278],
-    [1080, 245],
-    [1160, 209],
-    [1260, 165],
-  ],
-  '#154c49',
-  276,
-  1.4,
-  1.5,
-)
-art +=
-  '<path d="M958 218h40l-8 5h-26z" fill="#184e49"/><path d="M977 214v-38l-17 38zM980 187v27h13z" fill="#fff9db"/><path d="M979 174v44" stroke="#315c52"/>'
-for (const [x, y, s] of [
-  [824, 40, 1],
-  [862, 63, 0.65],
-  [787, 58, 0.55],
-  [1030, 53, 0.8],
-  [1054, 40, 0.5],
-])
-  art +=
-    '<path d="M-12 -4Q-4 -4 0 2Q4 -5 12 -6" transform="translate(' +
-    x +
-    ' ' +
-    y +
-    ') scale(' +
-    s +
-    ')" fill="none" stroke="#355e54" stroke-width="2.3" stroke-linecap="round"/>'
-art +=
-  '<rect width="1260" height="270" fill="url(#fade)"/><rect width="1260" height="270" filter="url(#grain)" opacity=".13" style="mix-blend-mode:multiply"/></svg>'
-writeFileSync('public/lake.svg', art)
+writeFileSync('public/lake.svg', art + '</svg>')

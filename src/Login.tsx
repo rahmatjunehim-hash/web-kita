@@ -1,3 +1,4 @@
+import { Lake } from './Lake'
 import { useRef, useState } from 'react'
 import {
   LockKeyhole,
@@ -41,29 +42,7 @@ export function Login() {
     [message, error] = useState('')
   return (
     <main className={'sign entry' + (paused ? ' paused' : '')}>
-      <div className="loginLandscape" aria-hidden="true">
-        <div className="sunGlow" />
-        <div className="mist" />
-        <svg
-          className="flock"
-          viewBox="0 0 145 60"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        >
-          {[
-            [22, 36, 0.7],
-            [71, 17, 1],
-            [109, 32, 0.5],
-            [132, 46, 0.36],
-          ].map(([x, y, s]) => (
-            <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
-              <path d="M-17 -6 Q-7 -8 0 2 Q7 -9 18 -8" />
-            </g>
-          ))}
-        </svg>
-      </div>
+      <Lake full paused={paused} />
       <div className="entryTop">
         <div className="brand">
           <img width="36" height="36" src="/icon.svg" alt="" /> Iseeyou

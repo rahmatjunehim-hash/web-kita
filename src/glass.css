@@ -40,12 +40,6 @@ button {
   padding: clamp(24px, 8vw, 130px);
   background: linear-gradient(160deg, #dceee9, #b1d7c9 60%, #205351);
 }
-.loginLandscape {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url('/lake.svg') 66% center/cover no-repeat;
-}
 .sign > .card {
   width: min(420px, 100%);
   border-radius: 32px;
@@ -442,9 +436,6 @@ dialog button {
     justify-items: center;
     padding: 20px;
   }
-  .sign .loginLandscape {
-    background-position: 71% 50%;
-  }
   .content :is(input, textarea, select, button) {
     scroll-margin-top: 84px;
     scroll-margin-bottom: 116px;
@@ -469,11 +460,6 @@ dialog button {
     min-height: 100svh;
     padding: max(118px, 27svh) 16px max(env(safe-area-inset-bottom), 8svh);
     background: #1e5752;
-  }
-  .sign .loginLandscape {
-    background-size: auto max(66svh, 400px);
-    background-position: 76% top;
-    mask-image: linear-gradient(black 0%, black 48%, transparent 68%);
   }
   .sign > .card {
     border-radius: 30px;
@@ -519,9 +505,6 @@ dialog button {
   .content .banner .inside h1 {
     max-width: 58%;
     font-size: clamp(24px, 6.8vw, 30px);
-  }
-  .content .banner .scene {
-    background-position: 71% center;
   }
   .strip .grid7 b {
     font-size: 17px;
@@ -895,10 +878,6 @@ dialog button {
     max(70px, env(safe-area-inset-bottom));
   color: var(--ink);
 }
-.entry .loginLandscape {
-  background-image:
-    linear-gradient(155deg, #f3fbf6d9 3%, #e0f3ed86 34%, transparent 63%), url('/lake.svg');
-}
 .entryTop {
   display: flex;
   align-items: center;
@@ -1030,12 +1009,6 @@ dialog button {
   }
   .entry .invitation p {
     font-size: 11px;
-  }
-  .entry .loginLandscape {
-    background-position: 62% center;
-    background-size: cover;
-    mask-image: none;
-    background-image: linear-gradient(#ebfaf3df, #e2f7ef99 35%, transparent 60%), url('/lake.svg');
   }
   .entry > .card {
     background: #f5fffbe0;
@@ -1351,118 +1324,4 @@ dialog button {
 }
 .entry .sceneControl svg {
   width: 16px;
-}
-.entry .loginLandscape {
-  overflow: hidden;
-}
-.sunGlow,
-.mist,
-.flock {
-  position: absolute;
-  pointer-events: none;
-}
-.sunGlow {
-  width: min(70vw, 720px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(#fff0b6a3, transparent 68%);
-  top: 0;
-  right: 3%;
-}
-.mist {
-  width: 120%;
-  height: 20%;
-  left: -10%;
-  top: 40%;
-  background:
-    radial-gradient(ellipse at 30% 50%, #f2fffa85, transparent 52%),
-    radial-gradient(ellipse at 70% 60%, #fff8e959, transparent 46%);
-}
-.entry .flock {
-  width: clamp(95px, 14vw, 220px);
-  height: auto;
-  color: #295b50;
-  top: 16%;
-  left: 30%;
-  opacity: 0.74;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .entry .loginLandscape {
-    inset: -2%;
-    animation: panLake 28s ease-in-out infinite alternate;
-  }
-  .flock {
-    animation: glide 18s ease-in-out infinite alternate;
-  }
-  .flock path {
-    animation: wing 1.7s ease-in-out infinite alternate;
-  }
-  .flock g:nth-child(even) path {
-    animation-delay: -1.2s;
-  }
-  .sunGlow {
-    animation: lightLake 9s ease-in-out infinite alternate;
-  }
-  .mist {
-    animation: lakeMist 22s ease-in-out infinite alternate;
-  }
-  .entry.paused .loginLandscape,
-  .entry.paused .loginLandscape * {
-    animation-play-state: paused;
-  }
-  @keyframes panLake {
-    from {
-      transform: translate3d(-1%, 0, 0);
-    }
-    to {
-      transform: translate3d(1%, -1%, 0) scale(1.025);
-    }
-  }
-  @keyframes wing {
-    to {
-      transform: scaleY(-0.38);
-    }
-  }
-  @keyframes glide {
-    from {
-      transform: translate3d(-16vw, 2vh, 0);
-    }
-    to {
-      transform: translate3d(28vw, -2vh, 0);
-    }
-  }
-  @keyframes lightLake {
-    to {
-      opacity: 0.3;
-      transform: scale(0.8);
-    }
-  }
-  @keyframes lakeMist {
-    from {
-      transform: translateX(-12%);
-    }
-    to {
-      transform: translateX(12%);
-      opacity: 0.38;
-    }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .entry .entryTop .sceneControl {
-    display: none;
-  }
-}
-@media (max-width: 840px) {
-  .entry .flock {
-    top: 13%;
-  }
-  .entry .sunGlow {
-    right: -10%;
-    top: 10%;
-  }
-}
-@media (max-height: 690px) {
-  .entry .flock {
-    top: 47%;
-  }
 }

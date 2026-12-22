@@ -1,3 +1,4 @@
+import { Lake } from './Lake'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ChevronLeft,
@@ -104,21 +105,28 @@ export function Scenery({ children, animate = false }: { children: ReactNode; an
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     // On phones the page transition already moves the scene. Avoid loading a scroll engine on tap.
-    if (!animate || matchMedia('(max-width: 840px), (prefers-reduced-motion: reduce)').matches) return
+    if (
+      !animate ||
+      localStorage.scenePaused === 'yes' ||
+      matchMedia('(max-width: 840px), (prefers-reduced-motion: reduce)').matches
+    )
+      return
     let ctx: any,
       alive = true
-    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
-      if (!alive) return
-      gsap.registerPlugin(ScrollTrigger)
-      ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.scene',
-          { yPercent: -3 },
-          { yPercent: 3, ease: 'none', scrollTrigger: { trigger: ref.current, scrub: true } },
-        )
-        gsap.from('.scene', { opacity: 0.45, duration: 0.48 })
-      }, ref)
-    })
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (!alive) return
+        gsap.registerPlugin(ScrollTrigger)
+        ctx = gsap.context(() => {
+          gsap.fromTo(
+            '.scene',
+            { yPercent: -3 },
+            { yPercent: 3, ease: 'none', scrollTrigger: { trigger: ref.current, scrub: true } },
+          )
+          gsap.from('.scene', { opacity: 0.45, duration: 0.48 })
+        }, ref)
+      },
+    )
     return () => {
       alive = false
       ctx?.revert()
@@ -126,7 +134,7 @@ export function Scenery({ children, animate = false }: { children: ReactNode; an
   }, [animate])
   return (
     <div className="banner" ref={ref}>
-      <div className="scene" />
+      <Lake />
       <div className="inside">{children}</div>
     </div>
   )

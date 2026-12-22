@@ -1,0 +1,421 @@
+.lakeWorld {
+  --horizon: 70%;
+  --sun: 72%;
+  --course: 61%;
+  --run: 16%;
+  --size: clamp(33px, 3.4vw, 56px);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#c1e1e4, #fff0cf 55%, #85b5aa);
+}
+.lakeWorld.scene {
+  inset: -4% 0;
+}
+.lakeWorld.panorama {
+  --sun: 62%;
+  --course: 42%;
+  --run: 16%;
+  --size: clamp(68px, 6.6vw, 120px);
+  --horizon: 72%;
+}
+.skyLayer {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--horizon);
+  background: radial-gradient(ellipse at var(--sun) 60%, #ffebba, transparent 45%);
+}
+.solar {
+  position: absolute;
+  top: 24%;
+  left: var(--sun);
+  height: 54%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: linear-gradient(#ffc072, #ff9253);
+  box-shadow: 0 0 55px #ffca72a6;
+}
+.cloudBank {
+  position: absolute;
+  inset: 0 -18%;
+  background:
+    radial-gradient(ellipse 11% 2.1% at 29% 24%, #fffeebce 55%, transparent 97%),
+    radial-gradient(ellipse 16% 1.6% at 34% 27%, #ffffead9, transparent),
+    radial-gradient(ellipse 13% 2.2% at 72% 42%, #fff9dded 35%, transparent 95%),
+    radial-gradient(ellipse 10% 1.4% at 65% 45%, #fff9df99, transparent),
+    radial-gradient(ellipse 13% 1.4% at 57% 16%, #ffffede6, transparent),
+    radial-gradient(ellipse 17% 2.2% at 85% 23%, #fffde9b8, transparent);
+}
+.cloudBank.far {
+  top: 16%;
+  bottom: -8%;
+  opacity: 0.68;
+  scale: -1 1;
+}
+.ridges {
+  position: absolute;
+  inset: 0 -4% -1px;
+  background: url(/lake.svg) center / 100% 100% no-repeat;
+}
+.panorama .ridges {
+  inset: 12% -14% -1px;
+}
+.water {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+  overflow: hidden;
+  background: linear-gradient(#9ccbc0, #79b1ab 55%, #488b87);
+}
+.currentBand {
+  position: absolute;
+  inset: 0 auto auto -14%;
+  width: 128%;
+  height: 100%;
+}
+.sunTrail {
+  position: absolute;
+  inset: 0 auto 0 var(--sun);
+  width: 24%;
+  translate: -50% 0;
+  background: repeating-linear-gradient(
+    174deg,
+    transparent 0 5px,
+    #fff3b5bd 5px 7px,
+    transparent 7px 10px
+  );
+  mask-image: radial-gradient(ellipse at 50% 5%, black, transparent 70%);
+}
+.touchWave {
+  position: absolute;
+  border: 2px solid #fffce6;
+  width: 94px;
+  height: 23px;
+  border-radius: 50%;
+  opacity: 0;
+  translate: -50% -50%;
+  box-shadow:
+    0 0 0 4px #ecfefa70,
+    0 0 0 10px #f5ffff44;
+}
+.passage {
+  position: absolute;
+  left: var(--course);
+  width: var(--run);
+  top: calc(var(--horizon) + 12%);
+  height: 1px;
+}
+.panorama .passage {
+  top: calc(var(--horizon) + 14%);
+}
+.sailer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.vessel {
+  width: var(--size);
+  height: auto;
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  transform-origin: 50% 94%;
+}
+.wake {
+  position: absolute;
+  top: 0;
+  left: calc(var(--size) * -0.35);
+  width: calc(var(--size) * 1.5);
+  height: auto;
+}
+.shore {
+  position: absolute;
+  width: 31%;
+  height: 32%;
+  top: calc(var(--horizon) - 18%);
+  left: -2%;
+  fill: #225f59;
+}
+.shore.east {
+  left: auto;
+  right: -3%;
+  scale: -1 1;
+  width: 19%;
+  height: 19%;
+  top: calc(var(--horizon) - 12%);
+  fill: #286c65;
+}
+.panorama .shore.west {
+  width: 39%;
+}
+.panorama .shore.east {
+  width: 25%;
+}
+.birds {
+  position: absolute;
+  left: 36%;
+  top: 10%;
+  width: 16%;
+  height: 24%;
+  color: #214f4b;
+}
+.panorama .birds {
+  left: 19%;
+  width: 17%;
+  top: 16%;
+  height: 13%;
+}
+.birds > div {
+  position: absolute;
+}
+.birds svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.birds path {
+  transform-origin: 26px 15px;
+}
+.lakeWorld:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(93deg, #e6f1eb 6%, #e6f1ebbd 31%, transparent 62%);
+}
+.panorama:after {
+  background: linear-gradient(142deg, #effaf5eb, #e9f6ef7a 38%, transparent 65%);
+}
+@media (min-width: 841px) and (max-width: 1160px) {
+  .lakeWorld.panorama {
+    --course: 35%;
+    --run: 9%;
+    --size: 62px;
+  }
+  .panorama .shore.west {
+    width: 29%;
+  }
+}
+@media (max-width: 840px) {
+  .panorama .shore.west {
+    width: 29%;
+    height: 19%;
+    top: calc(var(--horizon) - 12%);
+  }
+  .panorama .shore.east {
+    width: 17%;
+    height: 13%;
+    top: calc(var(--horizon) - 8%);
+  }
+  .sign.entry .invitation {
+    margin-bottom: 108px;
+  }
+  .sign.entry {
+    gap: 26px;
+  }
+  .panorama {
+    background: linear-gradient(#d6ede9, #ffe5bf 48%, #82b6aa);
+  }
+  .lakeWorld.panorama {
+    --sun: 82%;
+    --course: 33%;
+    --run: 26%;
+    --size: 58px;
+  }
+  .panorama .solar {
+    top: 48%;
+    height: 27%;
+  }
+  .panorama .ridges {
+    inset: 33% -35% -1px;
+  }
+  .panorama .passage {
+    top: calc(var(--horizon) + 38px);
+  }
+  .panorama .birds {
+    width: 33%;
+    top: 21%;
+    height: 9%;
+  }
+  .panorama:after {
+    background: linear-gradient(#f3fcf799, #e8f8ee80 31%, transparent 52%);
+  }
+  .scene {
+    --course: 57%;
+    --run: 14%;
+    --sun: 76%;
+    --size: 38px;
+  }
+  .scene .birds {
+    left: 43%;
+    width: 24%;
+    height: 20%;
+  }
+  .scene:after {
+    background: none;
+  }
+  .content .banner .inside {
+    background: linear-gradient(90deg, #e8f4ed 0%, #e8f4edce 38%, transparent 68%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ridges,
+  .birds,
+  .passage,
+  .solar {
+    transition: translate 0.8s cubic-bezier(0.18, 0.75, 0.32, 1);
+  }
+  .ridges {
+    translate: calc(var(--wind, 0px) * -0.48) 0;
+  }
+  .solar {
+    translate: calc(-50% + var(--wind, 0px)) var(--lift, 0px);
+    animation: sunBreath 9s ease-in-out infinite alternate;
+  }
+  .cloudBank {
+    animation: cloudSlide 24s linear infinite alternate;
+  }
+  .cloudBank.far {
+    animation-duration: 37s;
+    animation-delay: -10s;
+  }
+  .currentBand {
+    animation: waterSlide 7s ease-in-out infinite alternate;
+  }
+  .currentBand + .currentBand {
+    animation-direction: alternate-reverse;
+    animation-duration: 10s;
+  }
+  .sunTrail {
+    animation: waterLight 2.7s ease-in-out infinite alternate;
+  }
+  .birds {
+    translate: var(--wind, 0px) var(--lift, 0px);
+    animation: crossSky 21s ease-in-out infinite alternate;
+  }
+  .birds > div {
+    animation: soar 3s ease-in-out infinite alternate;
+  }
+  .birds path:first-child {
+    animation: leftWing 1.25s ease-in-out infinite;
+  }
+  .birds path:last-child {
+    animation: rightWing 1.25s ease-in-out infinite;
+  }
+  .passage {
+    translate: var(--wind, 0px) 0;
+  }
+  .sailer {
+    animation: sailing 14s -3s ease-in-out infinite alternate;
+  }
+  .vessel {
+    animation: swell 3.1s ease-in-out infinite;
+  }
+  .wake {
+    animation: wake 2s ease-in-out infinite alternate;
+  }
+  .lakeWorld:is(.still, .sleeping) * {
+    animation-play-state: paused !important;
+  }
+  @keyframes sailing {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes swell {
+    0%,
+    100% {
+      transform: translateY(1px) rotate(-3deg);
+    }
+    50% {
+      transform: translateY(-2px) rotate(3deg);
+    }
+  }
+  @keyframes wake {
+    from {
+      transform: scaleX(0.84);
+      opacity: 0.5;
+    }
+    to {
+      transform: scaleX(1.09);
+      opacity: 0.94;
+    }
+  }
+  @keyframes waterSlide {
+    from {
+      transform: translateX(-6%);
+      opacity: 0.7;
+    }
+    to {
+      transform: translateX(6%);
+      opacity: 1;
+    }
+  }
+  @keyframes waterLight {
+    from {
+      transform: scaleX(0.75);
+      opacity: 0.54;
+    }
+    to {
+      transform: scaleX(1.1);
+      opacity: 1;
+    }
+  }
+  @keyframes cloudSlide {
+    from {
+      transform: translateX(-10%);
+    }
+    to {
+      transform: translateX(10%);
+    }
+  }
+  @keyframes sunBreath {
+    to {
+      transform: translateY(7%) scale(1.04);
+    }
+  }
+  @keyframes crossSky {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(116%, 18%);
+    }
+  }
+  @keyframes soar {
+    to {
+      transform: translateY(-35%);
+    }
+  }
+  @keyframes leftWing {
+    0%,
+    68%,
+    100% {
+      transform: rotate(5deg);
+    }
+    36% {
+      transform: rotate(-39deg);
+    }
+  }
+  @keyframes rightWing {
+    0%,
+    68%,
+    100% {
+      transform: rotate(-5deg);
+    }
+    36% {
+      transform: rotate(39deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry .entryTop .sceneControl {
+    display: none;
+  }
+}

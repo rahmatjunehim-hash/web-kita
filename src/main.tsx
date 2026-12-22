@@ -93,6 +93,7 @@ import { Calendar, Modal, days, Scenery, Landing } from './components'
 import { Review } from './review'
 import './style.css'
 import './glass.css'
+import './lake.css'
 
 const queue = onlineJournal ? queueCloud : queueLocal
 const takeServer = onlineJournal ? reloadCloud : takeLocal

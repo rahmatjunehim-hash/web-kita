@@ -464,12 +464,6 @@ header .divider {
   background: #e6f1eb;
   color: #123f37;
 }
-.scene {
-  position: absolute;
-  inset: -5% 0;
-  z-index: -1;
-  background: url(/lake.svg) right center/100% auto no-repeat;
-}
 .inside {
   padding: clamp(24px, 2.4vw, 42px) 3.3%;
   min-height: clamp(172px, 14.2vw, 232px);
@@ -894,10 +888,6 @@ dialog[open] {
   min-height: 55vh;
   padding: 6%;
 }
-.landing .scene {
-  background-size: cover;
-  background-position: 65% center;
-}
 .landing .inside:before {
   content: '';
   position: absolute;
@@ -966,9 +956,6 @@ dialog[open] {
   .inside {
     gap: 10px;
   }
-  .scene {
-    background-size: cover;
-  }
   .projects button {
     min-height: 36px;
   }
@@ -1022,9 +1009,6 @@ dialog[open] {
   .find kbd,
   .save span {
     display: none;
-  }
-  .scene {
-    background-position: 65% center;
   }
   .inside {
     background: linear-gradient(90deg, #e6f1eb 1%, #e6f1ebb8 40%, transparent 75%);
@@ -1103,9 +1087,6 @@ dialog[open] {
     margin-top: 2px;
     font-size: 13px;
     padding: 8px 12px;
-  }
-  .scene {
-    background-position: 74% center;
   }
   .eyebrow {
     font-size: 12px;
@@ -1226,9 +1207,6 @@ dialog[open] {
   }
   .landing .inside:before {
     background: linear-gradient(#e6f1eb, #e6f1ebcd 67%, transparent);
-  }
-  .landing .scene {
-    background-position: 75% center;
   }
   .toast {
     width: max-content;
@@ -1358,9 +1336,6 @@ dialog[open] {
   }
 }
 @media (min-width: 1261px) {
-  .scene {
-    background-size: cover;
-  }
 }
 @media (min-width: 1091px) and (max-width: 1180px) {
   .columns {
@@ -1381,7 +1356,7 @@ dialog[open] {
   overflow: hidden;
 }
 .sign .cover {
-  background: #e6f1eb url(/lake.svg) 65% center/cover;
+  background: #e6f1eb;
   height: 146px;
   padding: 22px;
   color: #123f37;
