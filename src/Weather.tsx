@@ -10,10 +10,6 @@ const labels = {
   rain: 'Hujan',
 }
 type Kind = keyof typeof labels
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-function isPaused() {
-  return localStorage.scenePaused === 'yes' || (reduce.matches && localStorage.scenePaused !== 'no')
-}
 type Sky = {
   kind: Kind
   paused: boolean
@@ -25,7 +21,7 @@ type Sky = {
 }
 let sky: Sky = {
   kind: 'none',
-  paused: isPaused(),
+  paused: false,
   device: localStorage.weatherDevice === 'on',
   busy: false,
   source: '',
@@ -44,9 +40,7 @@ function subscribe(fn: () => void) {
   }
 }
 export const useSky = () => useSyncExternalStore(subscribe, () => sky)
-reduce.addEventListener('change', () => change({ paused: isPaused() }))
 window.addEventListener('storage', (e) => {
-  if (e.key === 'scenePaused') change({ paused: isPaused() })
   if (e.key === 'weatherDevice') refresh(e.newValue === 'on')
 })
 let refresh: (device?: boolean) => void = () => {}
@@ -156,7 +150,6 @@ export function useWeather(city?: string) {
 }
 function toggleMotion() {
   const paused = !sky.paused
-  localStorage.scenePaused = paused ? 'yes' : 'no'
   change({ paused })
 }
 export function SceneControls({ settings = false }: { settings?: boolean }) {
