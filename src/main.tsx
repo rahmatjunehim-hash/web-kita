@@ -89,12 +89,14 @@ import {
   recoverDrafts,
 } from './cloud'
 import { Login } from './Login'
+import { JournalLoading } from './JournalLoading'
 import { backup, txt, excel, download } from './export'
 import { Calendar, Modal, days, Scenery, Landing } from './components'
 import { Review } from './review'
 import './style.css'
 import './glass.css'
 import './lake.css'
+import './welcome.css'
 
 const queue = onlineJournal ? queueCloud : queueLocal
 const takeServer = onlineJournal ? reloadCloud : takeLocal
@@ -110,6 +112,16 @@ const select = (val: string, opts: string[], fn: (v: string) => void, label: str
   </select>
 )
 function App({ initial }: { initial: Data }) {
+  const [atWelcome, setWelcome] = useState(() => location.hash === '#sambutan')
+  useEffect(() => {
+    const sync = () => setWelcome(location.hash === '#sambutan')
+    window.addEventListener('popstate', sync)
+    window.addEventListener('hashchange', sync)
+    return () => {
+      window.removeEventListener('popstate', sync)
+      window.removeEventListener('hashchange', sync)
+    }
+  }, [])
   const reduce = useReducedMotion()
   const [compact, setCompact] = useState(() => matchMedia('(max-width: 840px)').matches)
   const [direction, setDirection] = useState(1)
@@ -142,8 +154,7 @@ function App({ initial }: { initial: Data }) {
     [menu, toggle] = useState(false),
     [slim, collapse] = useState(false)
   const [dark, shade] = useState(
-    localStorage.theme === 'dark' ||
-      (!localStorage.theme && matchMedia('(prefers-color-scheme: dark)').matches),
+    localStorage.theme === 'dark',
   )
   const [saved, setSaved] = useState('Tersimpan'),
     [message, notify] = useState(''),
@@ -1689,6 +1700,22 @@ function App({ initial }: { initial: Data }) {
       </button>
     )
   }
+  if (atWelcome) {
+    return (
+      <Login
+        profile={data.profile || { name: ownerName, bio: '', city: '', birthday: '', photo: '' }}
+        openJournal={() => {
+          history.replaceState(null, '', location.pathname + location.search)
+          setWelcome(false)
+        }}
+        openProfile={() => {
+          history.replaceState(null, '', location.pathname + location.search)
+          setWelcome(false)
+          editProfile()
+        }}
+      />
+    )
+  }
   return (
     <div
       className={'shell ' + (focus ? 'focus ' : '') + (menu ? 'menu ' : '') + (slim ? 'slim' : '')}
@@ -1697,8 +1724,14 @@ function App({ initial }: { initial: Data }) {
       {menu && <button aria-label="Tutup menu" className="scrim" onClick={() => toggle(false)} />}
       <aside>
         <div className="brand">
-          <img src="/icon.svg" alt="" width="36" />
-          Iseeyou
+          <a className="journalBrand" href="#sambutan" aria-label="Beranda jurnal" onClick={(e) => {
+            e.preventDefault()
+            history.pushState(null, '', '#sambutan')
+            setWelcome(true)
+            toggle(false)
+          }}>
+            <img src="/icon.svg" alt="" width="36" /> Iseeyou
+          </a>
           <button className="mobile" onClick={() => toggle(false)}>
             <X />
           </button>
@@ -1737,6 +1770,11 @@ function App({ initial }: { initial: Data }) {
             <button aria-label="Menu" className="mobile" onClick={() => toggle(true)}>
               <Menu />
             </button>
+            <a className="mobile journalBrand mobileBrand" href="#sambutan" aria-label="Beranda jurnal" onClick={(e) => {
+              e.preventDefault()
+              history.pushState(null, '', '#sambutan')
+              setWelcome(true)
+            }}><img src="/icon.svg" alt="" width="28" height="28" /></a>
             <button className="wide" aria-label="Panel samping" onClick={() => collapse(!slim)}>
               <PanelLeft />
             </button>
@@ -1845,12 +1883,16 @@ function App({ initial }: { initial: Data }) {
   )
 }
 const root = createRoot(document.getElementById('root')!)
+async function signedIn() {
+  const initial = await loadCloud()
+  root.render(<MotionConfig reducedMotion="user"><App initial={initial} /></MotionConfig>)
+}
 async function boot() {
   if (!onlineJournal) return load()
-  window.addEventListener('locked', () => root.render(<Login />))
+  window.addEventListener('locked', () => root.render(<Login onSignedIn={signedIn} />))
   const res = await session()
   if (res.status === 401) {
-    root.render(<Login />)
+    root.render(<Login onSignedIn={signedIn} />)
     return
   }
   if (!res.ok) throw Error('Login belum tersedia.')

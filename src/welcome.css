@@ -1,0 +1,54 @@
+.journalBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.journalBrand:focus-visible {
+  outline: 2px solid #168271;
+  outline-offset: 4px;
+}
+.journalBrand img {
+  flex: none;
+  filter: drop-shadow(0 3px 6px #17675a30);
+}
+.mobileBrand { display: none; }
+.entry {
+  color-scheme: light;
+  --ink: #103e39;
+  --muted: #506e66;
+  --paper: #f6fbf8;
+  --side: #fff;
+  --pale: #eaf4ef;
+  --line: #d0e3db;
+  --teal: #10685a;
+  --accent: #10685a;
+  --soft: #e4f3ee;
+}
+.entry .journalBrand { font-size: inherit; }
+.welcomeProfile .avatar { width: 64px; height: 64px; font-size: 26px; }
+.journalLoading {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #edf7f2;
+  color: #11675c;
+  font: 600 24px system-ui, sans-serif;
+  letter-spacing: -.05em;
+  animation: journalAppear .18s ease-out both;
+}
+.loadingDots { display: inline-block; animation: journalPulse 1s ease-in-out infinite alternate; }
+@keyframes journalAppear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes journalPulse { from { opacity: .35; } to { opacity: 1; } }
+.shell, .entry { animation: journalAppear .22s ease-out; }
+@media (max-width: 840px) {
+  .mobileBrand { display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journalLoading, .loadingDots, .shell, .entry { animation: none; }
+}

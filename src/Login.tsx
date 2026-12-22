@@ -4,6 +4,9 @@ import { useToday } from './localTime'
 import { useRef, useState } from 'react'
 import { LockKeyhole, Eye, EyeOff, ArrowRight, BookOpen, X, ChevronDown } from 'lucide-react'
 import { session } from './cloud'
+import { Avatar } from './Profile'
+import type { Profile } from './core'
+import { JournalLoading } from './JournalLoading'
 const guide = [
   [
     'Bagaimana cara masuk?',
@@ -26,10 +29,20 @@ const guide = [
     'Di Safari, ketuk Bagikan. Di Chrome, buka menu tiga titik. Pilih Tambahkan ke Layar Utama atau Instal aplikasi.',
   ],
 ]
-export function Login() {
+export function Login({
+  onSignedIn,
+  profile,
+  openProfile,
+  openJournal,
+}: {
+  onSignedIn?: () => Promise<void>
+  profile?: Profile
+  openProfile?: () => void
+  openJournal?: () => void
+}) {
   const today = useToday()
   const help = useRef<HTMLDialogElement>(null)
-  useWeather()
+  useWeather(undefined, !profile)
   const [busy, set] = useState(false),
     [show, toggle] = useState(false),
     [message, error] = useState('')
@@ -37,9 +50,9 @@ export function Login() {
     <main className="sign entry">
       <Lake full />
       <div className="entryTop">
-        <div className="brand">
+        <a className="brand journalBrand" href="/" aria-label="Beranda jurnal">
           <img width="36" height="36" src="/icon.svg" alt="" /> Iseeyou
-        </div>
+        </a>
         <SceneControls />
         <button type="button" aria-haspopup="dialog" onClick={() => help.current?.showModal()}>
           <BookOpen /> Panduan
@@ -57,7 +70,20 @@ export function Login() {
           kamu <em>ingat?</em>
         </h1>
       </section>
-      <div className="card">
+      {profile && openProfile ? (
+        <div className="card pad stack welcomeProfile">
+          <Avatar name={profile.name || 'Pemilik'} photo={profile.photo} />
+          <div className="signIntro">
+            <h2>Halo, {profile.name || 'Pemilik'}</h2>
+            <p>{profile.bio || 'Profil jurnal pribadimu sudah siap.'}</p>
+            {profile.city && <p>{profile.city}</p>}
+          </div>
+          <button className="primary" onClick={openProfile}>
+            Buka profil <ArrowRight />
+          </button>
+          {openJournal && <button className="soft" onClick={openJournal}>Buka jurnal</button>}
+        </div>
+      ) : <div className="card">
         <form
           className="pad stack"
           onSubmit={async (e) => {
@@ -68,7 +94,8 @@ export function Login() {
             try {
               const res = await session('POST', password)
               if (res.ok) {
-                location.reload()
+                if (onSignedIn) await onSignedIn()
+                else location.reload()
                 return
               }
               error(
@@ -120,7 +147,8 @@ export function Login() {
             <ArrowRight />
           </button>
         </form>
-      </div>
+      </div>}
+      {busy && <JournalLoading />}
       <dialog
         ref={help}
         className="entryHelp"

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { CloudSun, CloudRain, Cloud, MapPin, Pause, Play, X } from 'lucide-react'
+import { CloudSun, CloudRain, Cloud, MapPin, X } from 'lucide-react'
 
 const labels = {
   none: 'Sesuai waktu',
@@ -72,8 +72,9 @@ async function request(body?: object) {
 }
 
 // Only a preference is saved here. The browser provides a fresh position on each update.
-export function useWeather(city?: string) {
+export function useWeather(city?: string, enabled = true) {
   useEffect(() => {
+    if (!enabled) return
     let timer = 0,
       seq = 0,
       last = 0
@@ -146,17 +147,12 @@ export function useWeather(city?: string) {
       window.removeEventListener('pageshow', resume)
       window.removeEventListener('online', reconnect)
     }
-  }, [city])
-}
-function toggleMotion() {
-  const paused = !sky.paused
-  change({ paused })
+  }, [city, enabled])
 }
 export function SceneControls({ settings = false }: { settings?: boolean }) {
   const s = useSky()
   const modal = useRef<HTMLDialogElement>(null)
   const Icon = s.kind === 'rain' ? CloudRain : s.kind === 'overcast' ? Cloud : CloudSun
-  const motion = s.paused ? 'Putar animasi' : 'Jeda animasi'
   const title = s.busy ? 'Memeriksa cuaca…' : labels[s.kind]
   return (
     <>
@@ -169,16 +165,6 @@ export function SceneControls({ settings = false }: { settings?: boolean }) {
       >
         <Icon />
         <span>{settings ? 'Cuaca dan lokasi' : title}</span>
-      </button>
-      <button
-        type="button"
-        className="sceneControl"
-        aria-label={motion}
-        title={motion}
-        onClick={toggleMotion}
-      >
-        {s.paused ? <Play /> : <Pause />}
-        {settings && motion}
       </button>
       {createPortal(
         <dialog
