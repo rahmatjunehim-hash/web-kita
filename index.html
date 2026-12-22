@@ -26,14 +26,20 @@
         left: 34px; border-radius: 1px 5px 5px 2px; transform-origin: left center;
         backface-visibility: hidden; animation: pageTurn 1.8s ease-in-out infinite;
       }
-      .loadingDots { display: inline-block; animation: dotGlow 1s ease-in-out infinite alternate; }
+      .loadingDots { display: inline-flex; }
+      .loadingDots i { font-style: normal; animation: dotGlow 1.1s ease-in-out infinite; }
+      .loadingDots i:nth-child(2) { animation-delay: .16s; }
+      .loadingDots i:nth-child(3) { animation-delay: .32s; }
       @keyframes pageTurn {
         0%, 15% { transform: skewY(-7deg) rotateY(0deg); }
         65%, 100% { transform: skewY(7deg) rotateY(-180deg); }
       }
-      @keyframes dotGlow { from { opacity: .4; } to { opacity: 1; } }
+      @keyframes dotGlow {
+        0%, 55%, 100% { opacity: .4; transform: translateY(0); }
+        25% { opacity: 1; transform: translateY(-3px); }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .journalBook .bookTurn, .loadingDots { animation: none; }
+        .journalBook .bookTurn, .loadingDots i { animation: none; }
       }
     </style>
   </head>
@@ -42,7 +48,7 @@
       <div class="journalLoading" role="status" aria-live="polite">
         <div class="journalLoadingContent">
           <div class="journalBook" aria-hidden="true"><i class="bookLeft"></i><i class="bookRight"></i><i class="bookTurn"></i></div>
-          <span>Journal<span class="loadingDots">...</span></span>
+          <span>Journal<span class="loadingDots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>
         </div>
       </div>
     </div>

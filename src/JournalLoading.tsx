@@ -5,7 +5,7 @@ export function JournalLoading() {
         <div className="journalBook" aria-hidden="true">
           <i className="bookLeft" /><i className="bookRight" /><i className="bookTurn" />
         </div>
-        <span>Journal<span className="loadingDots">...</span></span>
+        <span>Journal<span className="loadingDots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>
       </div>
     </div>
   )

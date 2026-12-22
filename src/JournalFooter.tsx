@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 
 const questions = [
   ['Untuk apa jurnal ini?', 'Simpan catatan harian, rencanakan tindak lanjut, dan lihat kembali perkembanganmu lewat rekap.'],
@@ -8,17 +9,30 @@ const questions = [
 ]
 
 export function JournalFooter() {
+  const first = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    const item = first.current
+    if (!item || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        item.open = true
+        observer.disconnect()
+      }
+    }, { threshold: 0.35 })
+    observer.observe(item)
+    return () => observer.disconnect()
+  }, [])
   return (
     <footer className="journalFooter">
       <section className="faqSection" aria-labelledby="faq-title">
         <div>
           <p className="faqKicker">PANDUAN SINGKAT</p>
-          <h2 id="faq-title">Pertanyaan umum</h2>
+          <h2 id="faq-title">Apa yang ingin kamu tanyakan?</h2>
           <p>Hal yang mungkin ingin kamu ketahui sebelum membuka jurnal.</p>
         </div>
         <div className="faqList">
-          {questions.map(([question, answer]) => (
-            <details key={question}>
+          {questions.map(([question, answer], i) => (
+            <details key={question} ref={i === 0 ? first : undefined} name="journal-faq">
               <summary>{question}<ChevronDown aria-hidden="true" /></summary>
               <p>{answer}</p>
             </details>

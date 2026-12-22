@@ -1707,11 +1707,6 @@ function App({ initial }: { initial: Data }) {
           history.replaceState(null, '', location.pathname + location.search)
           setWelcome(false)
         }}
-        openProfile={() => {
-          history.replaceState(null, '', location.pathname + location.search)
-          setWelcome(false)
-          editProfile()
-        }}
       />
     )
   }

@@ -29,6 +29,17 @@
   --soft: #e4f3ee;
 }
 .entry .journalBrand { font-size: inherit; }
+.entryGuideLink {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--ink);
+  background: #ffffffb8; border: 1px solid #fffe; border-radius: 30px;
+  min-height: 44px; padding: 10px 17px; text-decoration: none; font-weight: 600;
+}
+.entryGuideLink svg { width: 18px; height: 18px; }
+.welcomeProfileCard .welcomeIdentity { justify-content: flex-start; text-align: left; padding: 0; gap: 14px; }
+.welcomeIdentity span { display: grid; }
+.welcomeIdentity strong { font-size: 20px; }
+.welcomeIdentity small { color: var(--muted); }
+.welcomeIdentity .avatar { width: 54px; height: 54px; }
 .welcomeProfile .avatar { width: 64px; height: 64px; font-size: 26px; }
 @keyframes journalAppear { from { opacity: 0; } to { opacity: 1; } }
 .shell, .entry { animation: journalAppear .22s ease-out; }
@@ -104,10 +115,15 @@
 .faqList summary svg { width: 17px; height: 17px; flex: none; transition: transform .18s ease; }
 .faqList details[open] summary svg { transform: rotate(180deg); }
 .faqList details p { padding: 0 0 14px; }
+.faqList details[open] p { animation: journalAppear .2s ease-out; }
 .footerLine { max-width: 1200px; margin: auto; border-top: 1px solid #d3e1d8; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #506a60; }
 @media (max-width: 700px) {
   .faqSection { grid-template-columns: 1fr; gap: 18px; }
   .weatherLocation { font-size: 10px; padding: 3px 6px; }
+  .entryGuideLink { padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faqList details[open] p { animation: none; }
 }
 .dockArt { display: inline-grid; place-items: center; flex: none; }
 .shell aside nav:not(.projects) button { --tone: #087566; --shine: #83d9c1; }
