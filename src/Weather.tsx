@@ -18,6 +18,7 @@ type Sky = {
   source: string
   message: string
   updated: number
+  city: string
 }
 let sky: Sky = {
   kind: 'none',
@@ -27,6 +28,7 @@ let sky: Sky = {
   source: '',
   message: '',
   updated: 0,
+  city: '',
 }
 const listeners = new Set<() => void>()
 function change(patch: Partial<Sky>) {
@@ -75,6 +77,7 @@ async function request(body?: object) {
 export function useWeather(city?: string, enabled = true) {
   useEffect(() => {
     if (!enabled) return
+    if (city !== undefined) change({ city: city.trim() })
     let timer = 0,
       seq = 0,
       last = 0
@@ -149,7 +152,7 @@ export function useWeather(city?: string, enabled = true) {
     }
   }, [city, enabled])
 }
-export function SceneControls({ settings = false }: { settings?: boolean }) {
+export function SceneControls({ settings = false, showLocation = false }: { settings?: boolean; showLocation?: boolean }) {
   const s = useSky()
   const modal = useRef<HTMLDialogElement>(null)
   const Icon = s.kind === 'rain' ? CloudRain : s.kind === 'overcast' ? Cloud : CloudSun
@@ -166,6 +169,12 @@ export function SceneControls({ settings = false }: { settings?: boolean }) {
         <Icon />
         <span>{settings ? 'Cuaca dan lokasi' : title}</span>
       </button>
+      {showLocation && (
+        <span className="weatherLocation" title={s.source === 'Lokasi perangkat' ? s.source : s.city || 'Kota belum diisi'}>
+          <MapPin aria-hidden="true" />
+          {s.source === 'Lokasi perangkat' ? 'Lokasi perangkat' : s.city || 'Kota belum diisi'}
+        </span>
+      )}
       {createPortal(
         <dialog
           className="weatherSheet"

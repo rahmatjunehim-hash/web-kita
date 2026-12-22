@@ -83,6 +83,46 @@
 .welcomePanel h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -.045em; }
 .welcomeEyebrow { font-size: 12px; font-weight: 650; color: #427269; }
 .welcomeActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.skyControls { flex-direction: column; align-items: flex-end; gap: 4px; }
+.weatherLocation {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(180px, 36vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 16px;
+  background: #f3fbfae8;
+  color: #164c47;
+  font-size: 12px;
+  font-weight: 600;
+}
+.weatherLocation svg { width: 13px; height: 13px; flex: none; }
+.journalFooter {
+  background: #f4f8f5;
+  color: #24433b;
+  padding: clamp(28px, 5vw, 68px) clamp(20px, 8vw, 168px) 24px;
+  border-top: 1px solid #d5e5dc;
+  color-scheme: light;
+}
+.faqSection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 80px); max-width: 1200px; margin: 0 auto 32px; }
+.journalFooter p { margin: 0; color: #506a60; }
+.journalFooter .faqKicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #28705b; }
+.faqSection h2 { margin: 8px 0; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.045em; }
+.faqList details { border-bottom: 1px solid #d3e1d8; }
+.faqList details:first-child { border-top: 1px solid #d3e1d8; }
+.faqList summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-weight: 600; list-style: none; }
+.faqList summary::-webkit-details-marker { display: none; }
+.faqList summary svg { width: 17px; height: 17px; flex: none; transition: transform .18s ease; }
+.faqList details[open] summary svg { transform: rotate(180deg); }
+.faqList details p { padding: 0 0 14px; }
+.footerLine { max-width: 1200px; margin: auto; border-top: 1px solid #d3e1d8; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #506a60; }
+@media (max-width: 700px) {
+  .faqSection { grid-template-columns: 1fr; gap: 18px; }
+  .weatherLocation { font-size: 10px; padding: 3px 6px; }
+}
 .dockArt { display: inline-grid; place-items: center; flex: none; }
 .shell aside nav:not(.projects) button { --tone: #087566; --shine: #83d9c1; }
 .shell aside nav button:has(.art1) { --tone: #2955c7; --shine: #9acaff; }

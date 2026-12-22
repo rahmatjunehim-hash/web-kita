@@ -7,6 +7,7 @@ import { session } from './cloud'
 import { Avatar } from './Profile'
 import type { Profile } from './core'
 import { JournalLoading } from './JournalLoading'
+import { JournalFooter } from './JournalFooter'
 const guide = [
   [
     'Bagaimana cara masuk?',
@@ -47,6 +48,7 @@ export function Login({
     [show, toggle] = useState(false),
     [message, error] = useState('')
   return (
+    <>
     <main className="sign entry">
       <Lake full />
       <div className="entryTop">
@@ -176,5 +178,7 @@ export function Login({
         </div>
       </dialog>
     </main>
+    <JournalFooter />
+    </>
   )
 }

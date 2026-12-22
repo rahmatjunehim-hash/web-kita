@@ -2,6 +2,7 @@ import { ArrowRight, PencilLine } from 'lucide-react'
 import { Lake } from './Lake'
 import { Avatar } from './Profile'
 import type { Profile } from './core'
+import { JournalFooter } from './JournalFooter'
 
 export function Welcome({ profile, openJournal, openProfile }: {
   profile: Profile
@@ -9,6 +10,7 @@ export function Welcome({ profile, openJournal, openProfile }: {
   openProfile: () => void
 }) {
   return (
+    <>
     <main className="welcomeScreen">
       <Lake full />
       <div className="welcomePanel">
@@ -23,5 +25,7 @@ export function Welcome({ profile, openJournal, openProfile }: {
         </div>
       </div>
     </main>
+    <JournalFooter />
+    </>
   )
 }

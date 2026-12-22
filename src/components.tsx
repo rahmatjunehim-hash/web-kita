@@ -138,7 +138,7 @@ export function Scenery({ children, animate = false }: { children: ReactNode; an
     <div className="banner" ref={ref}>
       <Lake />
       <div className="skyControls">
-        <SceneControls />
+        <SceneControls showLocation />
       </div>
       <div className="inside">{children}</div>
     </div>
