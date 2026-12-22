@@ -1,5 +1,15 @@
 import { useRef, useState } from 'react'
-import { LockKeyhole, Eye, EyeOff, ArrowRight, BookOpen, X, ChevronDown } from 'lucide-react'
+import {
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  BookOpen,
+  X,
+  ChevronDown,
+  Pause,
+  Play,
+} from 'lucide-react'
 import { session } from './cloud'
 const guide = [
   [
@@ -25,16 +35,50 @@ const guide = [
 ]
 export function Login() {
   const help = useRef<HTMLDialogElement>(null)
+  const [paused, pause] = useState(() => localStorage.scenePaused === 'yes')
   const [busy, set] = useState(false),
     [show, toggle] = useState(false),
     [message, error] = useState('')
   return (
-    <main className="sign entry">
-      <div className="loginLandscape" aria-hidden="true" />
+    <main className={'sign entry' + (paused ? ' paused' : '')}>
+      <div className="loginLandscape" aria-hidden="true">
+        <div className="sunGlow" />
+        <div className="mist" />
+        <svg
+          className="flock"
+          viewBox="0 0 145 60"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        >
+          {[
+            [22, 36, 0.7],
+            [71, 17, 1],
+            [109, 32, 0.5],
+            [132, 46, 0.36],
+          ].map(([x, y, s]) => (
+            <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
+              <path d="M-17 -6 Q-7 -8 0 2 Q7 -9 18 -8" />
+            </g>
+          ))}
+        </svg>
+      </div>
       <div className="entryTop">
         <div className="brand">
           <img width="36" height="36" src="/icon.svg" alt="" /> Iseeyou
         </div>
+        <button
+          type="button"
+          className="sceneControl"
+          aria-label={paused ? 'Putar animasi' : 'Jeda animasi'}
+          onClick={() => {
+            localStorage.scenePaused = paused ? 'no' : 'yes'
+            pause(!paused)
+          }}
+        >
+          {paused ? <Play /> : <Pause />}
+        </button>
         <button type="button" aria-haspopup="dialog" onClick={() => help.current?.showModal()}>
           <BookOpen /> Panduan
         </button>

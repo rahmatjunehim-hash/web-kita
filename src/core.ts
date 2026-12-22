@@ -68,7 +68,9 @@ export type Task = {
   hidden?: boolean
 }
 export type Report = { id: string; start: string; end: string; text: string; created: string }
+export type Profile = { name: string; bio: string; birthday: string; city: string; photo: string }
 export type Data = {
+  profile?: Profile
   notes: Note[]
   tasks: Task[]
   reports: Report[]
@@ -130,7 +132,9 @@ export async function decode(name: string, raw: string, batch: string, year?: nu
   const body = scrub(raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'))
   const first = body.trim().split('\n')[0]
   const months =
-    'januari februari maret april mei juni juli agustus september oktober november desember'.split(' ')
+    'januari februari maret april mei juni juli agustus september oktober november desember'.split(
+      ' ',
+    )
   function parse(str: string) {
     const m = str
       .toLowerCase()
@@ -139,10 +143,13 @@ export async function decode(name: string, raw: string, batch: string, year?: nu
       )
     if (!m || (!m[4] && !year) || /sebelum|gatau|kemarin/i.test(str)) return
     const day = (v: string) =>
-      [m[4] || year, String(months.indexOf(m[3]) + 1).padStart(2, '0'), v.padStart(2, '0')].join('-')
+      [m[4] || year, String(months.indexOf(m[3]) + 1).padStart(2, '0'), v.padStart(2, '0')].join(
+        '-',
+      )
     const date = day(m[1] || m[2]),
       end = m[1] ? day(m[2]) : ''
-    if (shift(date, 0) === date && (!end || (shift(end, 0) === end && end >= date))) return { date, end }
+    if (shift(date, 0) === date && (!end || (shift(end, 0) === end && end >= date)))
+      return { date, end }
   }
   const a = parse(first),
     b = parse(name)
@@ -213,6 +220,17 @@ export function valid(d: any): d is Data {
     keys.every((k) => o[k] === undefined || typeof o[k] === 'string')
   return (
     strings(d, ['goal', 'aliases']) &&
+    (d.profile === undefined ||
+      (strings(d.profile, ['name', 'bio', 'birthday', 'city', 'photo']) &&
+        d.profile.name.trim().length > 0 &&
+        d.profile.name.length <= 50 &&
+        d.profile.bio.length <= 240 &&
+        d.profile.city.length <= 80 &&
+        calendar(d.profile.birthday) &&
+        d.profile.birthday <= iso() &&
+        d.profile.photo.length <= 100000 &&
+        (!d.profile.photo ||
+          /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(d.profile.photo)))) &&
     dict(d.drafts) &&
     dict(d.goals) &&
     list(d.notes, ['date', 'body', 'title', 'kind', 'tag']) &&

@@ -1165,3 +1165,304 @@ dialog button {
     contain-intrinsic-block-size: auto 88px;
   }
 }
+.profile,
+.profileSummary {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+.profile > div,
+.profileSummary .grow {
+  min-width: 0;
+}
+.profile strong,
+.profileSummary strong,
+.profileSummary small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.profileSummary strong {
+  font-size: 18px;
+}
+.profileSummary .editLink {
+  font-weight: 650;
+  color: var(--teal);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ebf9f5, #b8e2d4);
+  color: #13544b;
+}
+.profileSummary .avatar {
+  width: 52px;
+  height: 52px;
+  font-size: 23px;
+}
+.profileForm {
+  display: grid;
+  gap: 15px;
+  margin-top: 16px;
+}
+.profileForm label {
+  display: block;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.profileForm label small {
+  font-weight: 400;
+  margin-left: 6px;
+}
+.profileForm input:not([hidden]),
+.profileForm textarea {
+  margin-top: 5px;
+  display: block;
+  min-height: 45px;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.profileForm [hidden] {
+  display: none;
+}
+.profileForm .photoPick {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.photoPick .avatar {
+  height: 76px;
+  width: 76px;
+  font-size: 30px;
+}
+.profileForm [role='alert'] {
+  color: var(--danger, #a33);
+}
+@media (max-width: 840px) {
+  .bottom button {
+    --tone: #087566;
+    --shine: #8cd9c6;
+  }
+  .bottom button:has(.art2) {
+    --tone: #99600b;
+    --shine: #ffd175;
+  }
+  .bottom button:has(.art1) {
+    --tone: #2955c7;
+    --shine: #9acaff;
+  }
+  .bottom button:has(.art3) {
+    --tone: #763db0;
+    --shine: #c89bf2;
+  }
+  .bottom button:has(.art4) {
+    --tone: #b83e38;
+    --shine: #ffaaa2;
+  }
+  .bottom .dockArt {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+  }
+  .bottom .dockArt svg {
+    width: 23px;
+    height: 23px;
+  }
+  .bottom button:not([aria-current]) {
+    color: color-mix(in srgb, var(--ink) 75%, var(--paper));
+    filter: grayscale(1);
+  }
+  .bottom button[aria-current] {
+    color: var(--tone);
+  }
+  [data-theme='dark'] .bottom button[aria-current] {
+    color: var(--shine);
+  }
+  .bottom button[aria-current] .wash {
+    fill: color-mix(in srgb, var(--shine) 65%, transparent);
+  }
+  .bottom button[aria-current] .accentLine {
+    stroke: currentColor;
+    stroke-width: 2.5;
+  }
+  .bottom .art1 {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-top: -24px;
+    margin-bottom: 1px;
+    border: 1px solid var(--edge);
+    background: linear-gradient(155deg, var(--paper) 15%, var(--pale));
+    box-shadow:
+      inset 0 1px 2px var(--edge),
+      0 3px 12px #14262b27;
+  }
+  .bottom .art1 svg {
+    width: 26px;
+    height: 26px;
+  }
+  .bottom button[aria-current] .art1 {
+    color: white;
+    background: linear-gradient(150deg, #679ffc, #2754ce 80%);
+    box-shadow:
+      0 4px 12px #154cd144,
+      inset 0 1px 3px #fff9;
+  }
+  .bottom button[aria-current] .art1 .wash {
+    fill: #ffffff26;
+  }
+  .bottom:has(.art1) {
+    overflow: visible;
+  }
+  .bottom:has([aria-current] .art1) {
+    --lens-color: #82afff;
+  }
+  .bottom:has([aria-current] .art2) {
+    --lens-color: #ffd175;
+  }
+  .bottom:has([aria-current] .art3) {
+    --lens-color: #c89bf2;
+  }
+  .bottom:has([aria-current] .art4) {
+    --lens-color: #ffa89f;
+  }
+  .bottom .lensTrack .lens i {
+    background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--lens-color, #84d9be) 22%, transparent),
+      color-mix(in srgb, var(--lens-color, #84d9be) 44%, transparent)
+    );
+  }
+}
+.entry .entryTop .sceneControl {
+  margin-left: auto;
+  margin-right: 8px;
+  padding: 0;
+  min-width: 44px;
+}
+.entry .sceneControl svg {
+  width: 16px;
+}
+.entry .loginLandscape {
+  overflow: hidden;
+}
+.sunGlow,
+.mist,
+.flock {
+  position: absolute;
+  pointer-events: none;
+}
+.sunGlow {
+  width: min(70vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff0b6a3, transparent 68%);
+  top: 0;
+  right: 3%;
+}
+.mist {
+  width: 120%;
+  height: 20%;
+  left: -10%;
+  top: 40%;
+  background:
+    radial-gradient(ellipse at 30% 50%, #f2fffa85, transparent 52%),
+    radial-gradient(ellipse at 70% 60%, #fff8e959, transparent 46%);
+}
+.entry .flock {
+  width: clamp(95px, 14vw, 220px);
+  height: auto;
+  color: #295b50;
+  top: 16%;
+  left: 30%;
+  opacity: 0.74;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry .loginLandscape {
+    inset: -2%;
+    animation: panLake 28s ease-in-out infinite alternate;
+  }
+  .flock {
+    animation: glide 18s ease-in-out infinite alternate;
+  }
+  .flock path {
+    animation: wing 1.7s ease-in-out infinite alternate;
+  }
+  .flock g:nth-child(even) path {
+    animation-delay: -1.2s;
+  }
+  .sunGlow {
+    animation: lightLake 9s ease-in-out infinite alternate;
+  }
+  .mist {
+    animation: lakeMist 22s ease-in-out infinite alternate;
+  }
+  .entry.paused .loginLandscape,
+  .entry.paused .loginLandscape * {
+    animation-play-state: paused;
+  }
+  @keyframes panLake {
+    from {
+      transform: translate3d(-1%, 0, 0);
+    }
+    to {
+      transform: translate3d(1%, -1%, 0) scale(1.025);
+    }
+  }
+  @keyframes wing {
+    to {
+      transform: scaleY(-0.38);
+    }
+  }
+  @keyframes glide {
+    from {
+      transform: translate3d(-16vw, 2vh, 0);
+    }
+    to {
+      transform: translate3d(28vw, -2vh, 0);
+    }
+  }
+  @keyframes lightLake {
+    to {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+  }
+  @keyframes lakeMist {
+    from {
+      transform: translateX(-12%);
+    }
+    to {
+      transform: translateX(12%);
+      opacity: 0.38;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry .entryTop .sceneControl {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  .entry .flock {
+    top: 13%;
+  }
+  .entry .sunGlow {
+    right: -10%;
+    top: 10%;
+  }
+}
+@media (max-height: 690px) {
+  .entry .flock {
+    top: 47%;
+  }
+}

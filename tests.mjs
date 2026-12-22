@@ -48,3 +48,9 @@ test('cadangan versi 1 dan validasi', () => {
   assert.ok(valid(JSON.parse(JSON.stringify({ version: 1, data })).data))
   assert.ok(!valid({ ...data, tasks: [{}] }))
 })
+test('Profile is optional and accepts local JPEG photos only', () => {
+  const profile = {name:'Test', bio:'Journal', city:'Solo', birthday:'2000-02-29', photo:''}
+  assert.ok(valid({...empty(), profile}))
+  assert.ok(!valid({...empty(), profile:{...profile, birthday:'2021-02-29'}}))
+  assert.ok(!valid({...empty(), profile:{...profile, photo:'https://example.org/pic'}}))
+})

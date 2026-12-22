@@ -60,3 +60,9 @@ test('Postgres permissions, revisions and retention', async () => {
     await db.close()
   }
 })
+test('Profile changes merge with notes and conflicting profiles stay separate', () => {
+  const base=empty(),profile={name:'Test',bio:'',city:'',birthday:'',photo:''}
+  const remote={...base,profile}, local={...base,notes:[newNote('2026-12-22')]}
+  assert.deepEqual(merge(base,local,remote).profile,profile)
+  assert.equal(merge(base,{...local,profile:{...profile,city:'Solo'}},remote),null)
+})

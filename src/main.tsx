@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Avatar, ProfileForm, DockIcon } from './Profile'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import {
   NotebookPen,
@@ -95,7 +96,8 @@ import './glass.css'
 
 const queue = onlineJournal ? queueCloud : queueLocal
 const takeServer = onlineJournal ? reloadCloud : takeLocal
-const ownerName = import.meta.env.VITE_DISPLAY_NAME || 'Pemilik'
+const defaultName = import.meta.env.VITE_DISPLAY_NAME || 'Pemilik'
+const dock = [0, 2, 1, 3, 4]
 const pages = ['Jurnal', 'Kalender', 'Semua catatan', 'Tindak lanjut', 'Rekap', 'Pengaturan']
 const icons = [NotebookPen, CalendarDays, Files, ListChecks, ChartNoAxesColumn, Settings2]
 const hour = () => new Date().getHours()
@@ -118,6 +120,12 @@ function App({ initial }: { initial: Data }) {
   }, [])
   const [data, setData] = useState(initial),
     current = useRef(data)
+  const ownerName = data.profile?.name || defaultName
+  const position = (p: number) => (compact && p < 5 ? dock.indexOf(p) : p)
+  const editProfile = () => {
+    toggle(false)
+    show('Edit profil')
+  }
   function update(p: Partial<Data>) {
     const next = { ...current.current, ...p }
     current.current = next
@@ -267,7 +275,7 @@ function App({ initial }: { initial: Data }) {
     }
   }, [note.id, page, mark])
   function nav(p: number) {
-    if (page !== p) setDirection(p > page ? 1 : -1)
+    if (page !== p) setDirection(position(p) > position(page) ? 1 : -1)
     setPage(p)
     show('')
     toggle(false)
@@ -591,7 +599,7 @@ function App({ initial }: { initial: Data }) {
                 ? 'Arsip jurnal'
                 : notToday
                   ? 'Jurnal ' + fmt(date, { day: 'numeric', month: 'long' })
-                  : 'Selamat ' + greeting + ', ' + ownerName}
+                  : 'Selamat ' + greeting + ', ' + ownerName.split(' ')[0]}
             </h1>
             <button className="primary" onClick={() => create(note.date || date)}>
               <Plus />
@@ -1104,6 +1112,15 @@ function App({ initial }: { initial: Data }) {
   const settings = page === 5 && (
     <div className="stack">
       <h1>Pengaturan</h1>
+      <button className="card pad profileSummary" onClick={editProfile}>
+        <Avatar name={ownerName} photo={data.profile?.photo} />
+        <span className="grow">
+          <strong>{ownerName}</strong>
+          <small>{data.profile?.bio || 'Profil pribadi'}</small>
+          {data.profile?.city && <small>{data.profile.city}</small>}
+        </span>
+        <span className="editLink">Edit profil</span>
+      </button>
       {onlineJournal && (
         <div className="card pad stack">
           <h2>Akun pribadi</h2>
@@ -1248,6 +1265,17 @@ function App({ initial }: { initial: Data }) {
   const dialogs: Record<string, ReactNode> = !modal
     ? {}
     : {
+        'Edit profil': (
+          <ProfileForm
+            profile={data.profile}
+            name={ownerName}
+            close={close}
+            save={(profile) => {
+              update({ profile })
+              close()
+            }}
+          />
+        ),
         Cari: (
           <div className="stack">
             {searchBar}
@@ -1641,7 +1669,7 @@ function App({ initial }: { initial: Data }) {
         />
       </>
     )
-  const navigation = (i: number) => {
+  const navigation = (i: number, mobile = false) => {
     const I = icons[i]
     return (
       <button
@@ -1651,8 +1679,8 @@ function App({ initial }: { initial: Data }) {
         className={page === i && (i !== 2 || tag === 'Semua proyek') ? 'active' : ''}
         onClick={() => (i === 2 ? library() : i === 0 ? go(today) : nav(i))}
       >
-        <I />
-        <span>{pages[i]}</span>
+        {mobile ? <DockIcon index={i} /> : <I />}
+        <span>{mobile && i === 2 ? 'Arsip' : mobile && i === 3 ? 'Tugas' : pages[i]}</span>
         {i === 2 && <small>{notes.length}</small>}
         {i === 3 && opened.length > 0 && <small>{opened.length}</small>}
       </button>
@@ -1672,7 +1700,7 @@ function App({ initial }: { initial: Data }) {
             <X />
           </button>
         </div>
-        <nav>{[0, 1, 2, 3, 4].map(navigation)}</nav>
+        <nav>{[0, 1, 2, 3, 4].map((i) => navigation(i))}</nav>
         <div className="rule" />
         <div className="caption">PROYEK</div>
         <nav className="projects">
@@ -1691,13 +1719,13 @@ function App({ initial }: { initial: Data }) {
         <div className="push" />
         <div className="asidefoot">
           {navigation(5)}
-          <div className="profile">
-            <b>{ownerName[0]}</b>
+          <button className="profile" aria-label="Edit profil" onClick={editProfile}>
+            <Avatar name={ownerName} photo={data.profile?.photo} />
             <div>
               <strong>{ownerName}</strong>
-              <small>Ruang pribadi</small>
+              <small>Edit profil</small>
             </div>
-          </div>
+          </button>
         </div>
       </aside>
       <main>
@@ -1800,12 +1828,15 @@ function App({ initial }: { initial: Data }) {
       <nav className="bottom" aria-label="Navigasi utama">
         {compact && page < 5 && (
           <div className="lensTrack" aria-hidden="true">
-            <div className="lens" style={{ transform: 'translate3d(' + page * 100 + '%, 0, 0)' }}>
+            <div
+              className="lens"
+              style={{ transform: 'translate3d(' + position(page) * 100 + '%, 0, 0)' }}
+            >
               <i key={page} />
             </div>
           </div>
         )}
-        {[0, 1, 2, 3, 4].map(navigation)}
+        {dock.map((i) => navigation(i, true))}
       </nav>
     </div>
   )

@@ -37,7 +37,15 @@ export function merge(base: Data, local: Data, remote: Data): Data | null {
       tasks: entries(tasks, local.tasks, remote.tasks),
       reports: entries(reports, local.reports, remote.reports),
     }
-    for (const k of ['queries', 'goal', 'goals', 'drafts', 'aliases', 'lastBackup'] as const)
+    for (const k of [
+      'queries',
+      'goal',
+      'goals',
+      'drafts',
+      'aliases',
+      'lastBackup',
+      'profile',
+    ] as const)
       Object.assign(out, { [k]: choose(base[k], local[k], remote[k]) })
     return out
   } catch {
