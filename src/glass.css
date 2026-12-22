@@ -832,16 +832,15 @@ dialog button {
     gap: 14px;
   }
   .periodOptions {
-    flex-wrap: nowrap;
-    overflow: auto;
+    flex-wrap: wrap;
     gap: 4px;
     padding: 2px;
     scrollbar-width: thin;
   }
   .periodOptions button {
     white-space: nowrap;
-    flex: none;
-    padding: 9px 11px;
+    flex: 1 1 28%;
+    padding: 9px 4px;
     min-height: 44px;
   }
   .dateRange {
@@ -886,4 +885,228 @@ dialog button {
   .reportTabs button {
     font-size: 12px;
   }
+}
+.sign.entry {
+  --ink: #103e39;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 410px);
+  grid-template-rows: auto 1fr;
+  gap: 32px;
+  padding: max(32px, env(safe-area-inset-top)) clamp(36px, 8vw, 168px)
+    max(70px, env(safe-area-inset-bottom));
+  color: var(--ink);
+}
+.entry .loginLandscape {
+  background-image:
+    linear-gradient(155deg, #f3fbf6d9 3%, #e0f3ed86 34%, transparent 63%), url('/lake.svg');
+}
+.entryTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: 1/-1;
+  width: 100%;
+}
+.entry .entryTop button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 30px;
+  color: var(--ink);
+  background: #ffffffa8;
+  border: 1px solid #fffe;
+  backdrop-filter: var(--frost);
+  padding: 10px 17px;
+}
+.entry .invitation {
+  align-self: center;
+  margin-bottom: 13vh;
+}
+.entry .invitation p {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: #205047;
+}
+.entry .invitation h1 {
+  font:
+    normal clamp(52px, 6.5vw, 112px)/1.02 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+  color: var(--ink);
+  text-shadow: 0 2px 26px #e3faf2;
+}
+.entry .invitation em {
+  color: #146458;
+}
+.entry .signIntro h2,
+.entryHelp h2 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.entry .signIntro p,
+.entryHelp p {
+  margin: 0;
+  line-height: 1.55;
+  color: #34534d;
+}
+.entry .credential label {
+  color: var(--ink);
+}
+.entry .search:focus-within {
+  outline: 2px solid #106458;
+  outline-offset: 3px;
+}
+.entry .search button {
+  color: var(--ink);
+}
+.entry .entryHelp {
+  width: min(510px, 100%);
+  padding: 0;
+  max-height: 86dvh;
+  background: #f1faf6f7;
+  color: var(--ink);
+  border-radius: 26px;
+  margin: auto;
+}
+.entryHelp > div {
+  padding: 26px;
+}
+.entryHelp .entryTop {
+  margin-bottom: 16px;
+}
+.entryHelp .entryTop button {
+  padding: 0;
+}
+.entryHelp details {
+  border-top: 1px solid #21504c25;
+  padding: 0;
+  background: none;
+}
+.entryHelp summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 54px;
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+.entryHelp summary::-webkit-details-marker {
+  display: none;
+}
+.entryHelp summary svg {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.entryHelp details[open] svg {
+  transform: rotate(180deg);
+}
+.entryHelp details p {
+  padding-bottom: 18px;
+}
+@media (max-width: 840px) {
+  .sign.entry {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: space-between;
+    justify-items: center;
+    gap: 32px;
+    padding: max(20px, env(safe-area-inset-top)) clamp(16px, 5vw, 42px)
+      max(32px, env(safe-area-inset-bottom));
+  }
+  .entry .invitation {
+    margin: 0;
+    text-align: center;
+  }
+  .entry .invitation h1 {
+    font-size: clamp(40px, 11.6vw, 70px);
+    margin: 12px 0;
+  }
+  .entry .invitation p {
+    font-size: 11px;
+  }
+  .entry .loginLandscape {
+    background-position: 62% center;
+    background-size: cover;
+    mask-image: none;
+    background-image: linear-gradient(#ebfaf3df, #e2f7ef99 35%, transparent 60%), url('/lake.svg');
+  }
+  .entry > .card {
+    background: #f5fffbe0;
+  }
+  .entry form {
+    gap: 18px;
+    padding: clamp(20px, 6vw, 32px);
+  }
+  .entry .signIntro h2 {
+    font-size: 25px;
+  }
+  .entry .entryHelp {
+    margin: auto auto 0;
+    border-radius: 26px 26px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .entry .entryTop button {
+    padding: 8px 12px;
+  }
+  .entry .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .entry .entryHelp .entryTop button {
+    padding: 0;
+  }
+  .shell header button,
+  .bottom button {
+    min-height: 44px;
+  }
+  .shell header button:has(> svg:only-child) {
+    min-width: 44px;
+  }
+  .shell main {
+    overflow-x: clip;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry .invitation,
+  .entry > .card,
+  .entryHelp[open],
+  .entryHelp details[open] p {
+    animation: entryRise 0.38s cubic-bezier(0.2, 0.78, 0.22, 1) both;
+  }
+  .entry > .card {
+    animation-delay: 70ms;
+  }
+  .entryHelp[open],
+  .entryHelp details[open] p {
+    animation-duration: 0.21s;
+  }
+  .entry .primary svg {
+    transition: translate 0.2s;
+  }
+  .entry .primary:is(:hover, :focus-visible) svg {
+    translate: 4px 0;
+  }
+  @keyframes entryRise {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .entry > .card,
+  .entry .entryHelp {
+    background: #f1faf6;
+  }
+}
+.entry .brand {
+  margin: 0;
 }

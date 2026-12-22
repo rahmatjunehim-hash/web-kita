@@ -1690,10 +1690,10 @@ function App({ initial }: { initial: Data }) {
           className="content"
           key={page}
           initial={
-            reduce ? false : { opacity: 0.38, x: compact ? direction * 40 : 0, y: compact ? 0 : 7 }
+            reduce ? false : { opacity: 0.68, x: compact ? direction * 22 : 0, y: compact ? 0 : 7 }
           }
           animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: compact ? 0.32 : 0.19, ease: [0.2, 0.75, 0.22, 1] }}
+          transition={{ duration: compact ? 0.255 : 0.19, ease: [0.2, 0.75, 0.22, 1] }}
         >
           {page === 0 ? (
             journal
