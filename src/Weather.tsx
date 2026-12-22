@@ -170,9 +170,9 @@ export function SceneControls({ settings = false, showLocation = false }: { sett
         <span>{settings ? 'Cuaca dan lokasi' : title}</span>
       </button>
       {showLocation && (
-        <span className="weatherLocation" title={s.source === 'Lokasi perangkat' ? s.source : s.city || 'Kota belum diisi'}>
+        <span className="weatherLocation" title={s.city ? 'Kota profil · ' + s.city : s.source || 'Kota belum diisi'}>
           <MapPin aria-hidden="true" />
-          {s.source === 'Lokasi perangkat' ? 'Lokasi perangkat' : s.city || 'Kota belum diisi'}
+          {s.city || (s.source === 'Lokasi perangkat' ? 'Lokasi perangkat' : 'Kota belum diisi')}
         </span>
       )}
       {createPortal(
