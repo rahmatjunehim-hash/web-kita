@@ -103,7 +103,8 @@ export function Calendar({
 export function Scenery({ children, animate = false }: { children: ReactNode; animate?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // On phones the page transition already moves the scene. Avoid loading a scroll engine on tap.
+    if (!animate || matchMedia('(max-width: 840px), (prefers-reduced-motion: reduce)').matches) return
     let ctx: any,
       alive = true
     Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {

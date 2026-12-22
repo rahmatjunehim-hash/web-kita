@@ -11,10 +11,23 @@ export function shift(date: string, n: number) {
   return iso(d)
 }
 export const monday = (d: string) => shift(d, -((new Date(d + 'T12:00:00').getDay() + 6) % 7))
+// Calendar cells and note rows share a handful of Indonesian date formats.
+const dateFormats = new Map<string, Intl.DateTimeFormat>()
 export const fmt = (
   d: string,
   opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' },
-) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('id-ID', opts) : 'Belum bertanggal')
+) => {
+  if (!d) return 'Belum bertanggal'
+  const date = new Date(d + 'T12:00:00')
+  if (!Number.isFinite(date.getTime())) return 'Invalid Date'
+  const key = JSON.stringify(opts)
+  let format = dateFormats.get(key)
+  if (!format) {
+    format = new Intl.DateTimeFormat('id-ID', opts)
+    dateFormats.set(key, format)
+  }
+  return format.format(date)
+}
 export const full = (d: string) =>
   fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 export const tags = ['Website', 'Marketplace', 'Event', 'KOL', 'B2B', 'Konten', 'Umum']

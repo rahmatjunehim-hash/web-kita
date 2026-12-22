@@ -168,7 +168,8 @@ function App({ initial }: { initial: Data }) {
     [data.notes],
   )
   const dayNotes = notes.filter((n) => n.date === date)
-  const note = notes.find((n) => n.id === selected) || (!selected ? dayNotes[0] : undefined) || draft
+  const note =
+    notes.find((n) => n.id === selected) || (!selected ? dayNotes[0] : undefined) || draft
   const tasks = data.tasks,
     opened = tasks.filter(active),
     done = tasks.filter((t) => t.done === date && t.state === 'Selesai')
@@ -220,13 +221,13 @@ function App({ initial }: { initial: Data }) {
     }
     return () => worker.current?.terminate()
   }, [])
+  const searching = !!query && (page === 2 || modal === 'Cari')
   useEffect(() => {
-    if (page === 2 || modal === 'Cari') worker.current?.postMessage({ notes, aliases: data.aliases })
-  }, [notes, data.aliases, page, modal])
+    if (searching) worker.current?.postMessage({ notes, aliases: data.aliases })
+  }, [notes, data.aliases, searching])
   useEffect(() => {
-    if (query && (page === 2 || modal === 'Cari'))
-      worker.current?.postMessage({ seq: ++seq.current, q: query })
-  }, [query, notes, page, modal, data.aliases])
+    if (searching) worker.current?.postMessage({ seq: ++seq.current, q: query })
+  }, [query, notes, searching, data.aliases])
   useEffect(() => {
     function keys(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -474,7 +475,11 @@ function App({ initial }: { initial: Data }) {
       at = s.toLowerCase().indexOf(word.toLowerCase()),
       start = Math.max(0, at - 42)
     return (
-      <button className="row noteRow" key={n.id} onClick={() => open(n, query ? s.split('\n')[0] : '')}>
+      <button
+        className="row noteRow"
+        key={n.id}
+        onClick={() => open(n, query ? s.split('\n')[0] : '')}
+      >
         <span className="doc" style={{ color: color[tags.indexOf(n.tag)] }}>
           {n.pin ? <Pin /> : n.kind === 'Rapat' ? <MessageSquareText /> : <FileText />}
         </span>
@@ -502,7 +507,7 @@ function App({ initial }: { initial: Data }) {
       </button>
     )
   }
-  const candidates = note.body
+  const candidates = (page === 0 ? note.body : '')
     .split('\n')
     .filter(
       (l, i, a) =>
@@ -533,7 +538,10 @@ function App({ initial }: { initial: Data }) {
       const checkbox = /^\s*- \[[ x]\]/i.test(l)
       const parts = l.replace(/^(## |>\s*|- \[[ x]\]\s*)/i, '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
       return (
-        <div key={i} className={l.startsWith('## ') ? 'subheading' : l.startsWith('>') ? 'quoted' : ''}>
+        <div
+          key={i}
+          className={l.startsWith('## ') ? 'subheading' : l.startsWith('>') ? 'quoted' : ''}
+        >
           {checkbox && (
             <input
               aria-label="Centang"
@@ -563,7 +571,7 @@ function App({ initial }: { initial: Data }) {
   const week = monday(date)
   const greeting = hour() < 11 ? 'pagi' : hour() < 15 ? 'siang' : hour() < 18 ? 'sore' : 'malam'
   const notToday = date !== today
-  const journal = (
+  const journal = page === 0 && (
     <>
       {!focus && (
         <>
@@ -599,7 +607,8 @@ function App({ initial }: { initial: Data }) {
             onTouchEnd={(e) => {
               const dx = e.changedTouches[0].clientX - Number(e.currentTarget.dataset.start),
                 dy = e.changedTouches[0].clientY - Number(e.currentTarget.dataset.top)
-              if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 2) go(shift(date, dx < 0 ? 7 : -7))
+              if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 2)
+                go(shift(date, dx < 0 ? 7 : -7))
             }}
           >
             <button aria-label="Minggu sebelumnya" onClick={() => go(shift(date, -7))}>
@@ -644,10 +653,15 @@ function App({ initial }: { initial: Data }) {
       <div className="columns">
         <div className="stack">
           {note.date &&
-          (dayNotes.length > 1 || (dayNotes.length === 1 && !notes.some((n) => n.id === note.id))) ? (
+          (dayNotes.length > 1 ||
+            (dayNotes.length === 1 && !notes.some((n) => n.id === note.id))) ? (
             <div className="flex wrap">
               {dayNotes.map((n, i) => (
-                <button key={n.id} className={note.id === n.id ? 'active' : ''} onClick={() => open(n)}>
+                <button
+                  key={n.id}
+                  className={note.id === n.id ? 'active' : ''}
+                  onClick={() => open(n)}
+                >
                   {i + 1}. {title(n).slice(0, 25)}
                 </button>
               ))}
@@ -744,7 +758,11 @@ function App({ initial }: { initial: Data }) {
               )}
             </div>
             {compact && !pretty && note.body.trim() && (
-              <button className="lineTask" onMouseDown={(e) => e.preventDefault()} onClick={lineTask}>
+              <button
+                className="lineTask"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={lineTask}
+              >
                 <ListChecks />
                 Jadikan baris ini tugas
                 <ArrowUpRight />
@@ -881,7 +899,8 @@ function App({ initial }: { initial: Data }) {
   }
   function duplicate(n: Note, i: number) {
     return (
-      data.notes.some((x) => x.hash === n.hash) || pending.slice(0, i).some((x) => x.hash === n.hash)
+      data.notes.some((x) => x.hash === n.hash) ||
+      pending.slice(0, i).some((x) => x.hash === n.hash)
     )
   }
   const unique = pending.filter((n, i) => !duplicate(n, i))
@@ -918,7 +937,7 @@ function App({ initial }: { initial: Data }) {
     backup(copy)
     update({ lastBackup: today })
   }
-  const results = (
+  const results = (page === 2 || modal === 'Cari') && (
     <>
       {filtered.map((n) => noteRow(n))}
       {filtered.length === 0 && <p className="empty">Tidak ada catatan yang cocok.</p>}
@@ -933,7 +952,8 @@ function App({ initial }: { initial: Data }) {
         value={query}
         onChange={(e) => search(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && filtered[0]) open(filtered[0], snippet(filtered[0]).split('\n')[0])
+          if (e.key === 'Enter' && filtered[0])
+            open(filtered[0], snippet(filtered[0]).split('\n')[0])
         }}
       />
       {query && (
@@ -971,7 +991,7 @@ function App({ initial }: { initial: Data }) {
       ))}
     </div>
   )
-  const libraryView = (
+  const libraryView = page === 2 && (
     <div className="stack">
       <div className="line wrap">
         <h1>{tag === 'Semua proyek' ? 'Semua catatan' : tag}</h1>
@@ -1001,7 +1021,12 @@ function App({ initial }: { initial: Data }) {
         {searchBar}
         {savedSearch}
         <div className="flex wrap">
-          {select(scope, ['Semua', 'Disematkan', 'Belum bertanggal', 'Impor'], scopeSet, 'Kelompok')}
+          {select(
+            scope,
+            ['Semua', 'Disematkan', 'Belum bertanggal', 'Impor'],
+            scopeSet,
+            'Kelompok',
+          )}
           {select(tag, ['Semua proyek', ...tags], filter, 'Proyek')}
           {select(kind, ['Semua jenis', ...kinds], kindFilter, 'Jenis')}
           <small>{filtered.length} catatan</small>
@@ -1010,7 +1035,7 @@ function App({ initial }: { initial: Data }) {
       </div>
     </div>
   )
-  const taskList = tasks
+  const taskList = (page === 3 ? tasks : [])
     .filter(
       (t) =>
         (taskTag === 'Semua proyek' || t.tag === taskTag) &&
@@ -1028,7 +1053,7 @@ function App({ initial }: { initial: Data }) {
       (a, b) =>
         Number(!!b.important) - Number(!!a.important) || (a.due || 'z').localeCompare(b.due || 'z'),
     )
-  const taskView = (
+  const taskView = page === 3 && (
     <div className="stack">
       <div className="line wrap">
         <h1>Tindak lanjut</h1>
@@ -1062,7 +1087,11 @@ function App({ initial }: { initial: Data }) {
             <div className="empty">
               <ListChecks />
               <h3>Belum ada tugas di sini</h3>
-              <p>Tekan Ctrl + Enter pada baris catatan untuk menjadikannya tugas.</p>
+              <p>
+                {compact
+                  ? 'Ketuk baris di catatan, lalu pilih “Jadikan baris ini tugas”.'
+                  : 'Tekan Ctrl + Enter pada baris catatan untuk menjadikannya tugas.'}
+              </p>
               <button className="soft" onClick={() => library()}>
                 Pilih catatan
               </button>
@@ -1072,13 +1101,15 @@ function App({ initial }: { initial: Data }) {
       </div>
     </div>
   )
-  const settings = (
+  const settings = page === 5 && (
     <div className="stack">
       <h1>Pengaturan</h1>
       {onlineJournal && (
         <div className="card pad stack">
           <h2>Akun pribadi</h2>
-          <p>Sinkronisasi saat jurnal terbuka. Pastikan status Tersimpan sebelum pindah perangkat.</p>
+          <p>
+            Sinkronisasi saat jurnal terbuka. Pastikan status Tersimpan sebelum pindah perangkat.
+          </p>
           <div className="flex wrap">
             <button className="primary" onClick={() => logout().catch((e) => notify(e.message))}>
               Keluar
@@ -1105,8 +1136,8 @@ function App({ initial }: { initial: Data }) {
         )}
         <p>
           {notes.length} catatan · {tasks.length} tugas · {data.reports.length} laporan.{' '}
-          {onlineJournal ? 'Jurnal pribadi di Supabase.' : 'Tersimpan pada komputer ini.'} Cadangan JSON
-          mencakup data pribadi, sampah, dan riwayat.
+          {onlineJournal ? 'Jurnal pribadi di Supabase.' : 'Tersimpan pada komputer ini.'} Cadangan
+          JSON mencakup data pribadi, sampah, dan riwayat.
         </p>
         <div className="flex wrap">
           <button className="primary" onClick={doBackup}>
@@ -1132,8 +1163,8 @@ function App({ initial }: { initial: Data }) {
         </div>
         <small>
           Cadangan terakhir · {data.lastBackup ? fmt(data.lastBackup) : 'Belum ada'}. Simpan salinan
-          setiap minggu. Excel mengecualikan catatan pribadi dan menyamarkan kontak umum. Periksa isi
-          sebelum dibagikan.
+          setiap minggu. Excel mengecualikan catatan pribadi dan menyamarkan kontak umum. Periksa
+          isi sebelum dibagikan.
         </small>
         <button className="row" onClick={() => library('Semua proyek', 'Belum bertanggal')}>
           <CalendarClock />
@@ -1207,326 +1238,352 @@ function App({ initial }: { initial: Data }) {
           <textarea value={data.aliases} onChange={(e) => update({ aliases: e.target.value })} />
         </label>
         <p>
-          Ctrl + K mencari semua catatan. Ctrl + Enter membuat tugas. Ctrl + B dan Ctrl + I memformat
-          teks. Ikon buku menampilkan hasilnya.
+          Ctrl + K mencari semua catatan. Ctrl + Enter membuat tugas. Ctrl + B dan Ctrl + I
+          memformat teks. Ikon buku menampilkan hasilnya.
         </p>
       </div>
     </div>
   )
   const close = () => show('')
-  const dialogs: Record<string, ReactNode> = {
-    Cari: (
-      <div className="stack">
-        {searchBar}
-        {savedSearch}
-        <small>
-          {filtered.length} catatan · Ctrl + K · Coba “tryon”, proyek:Website atau setelah:2026-11-01
-        </small>
-        <div>
-          {query &&
-            tasks
-              .filter((t) =>
-                normalize(t.text + ' ' + t.person + ' ' + t.state, data.aliases).includes(
-                  normalize(query.replace('status:', ''), data.aliases),
-                ),
-              )
-              .map(taskRow)}
-          {results}
-        </div>
-      </div>
-    ),
-    'Tutup hari': (
-      <div className="stack">
-        <p>
-          {fmt(date)} · {done.length} selesai · {due.length} perlu dilanjutkan
-        </p>
-        {done.map(taskRow)}
-        {due.map((t) => (
-          <div key={t.id}>
-            {taskRow(t)}
-            <button
-              className="soft"
-              onClick={() => {
-                update({ tasks: tasks.map((x) => (x.id === t.id ? { ...x, due: shift(date, 1) } : x)) })
-              }}
-            >
-              Lanjut {fmt(shift(date, 1))}
+  const dialogs: Record<string, ReactNode> = !modal
+    ? {}
+    : {
+        Cari: (
+          <div className="stack">
+            {searchBar}
+            {savedSearch}
+            <small>
+              {filtered.length} catatan · Ctrl + K · Coba “tryon”, proyek:Website atau
+              setelah:2026-11-01
+            </small>
+            <div>
+              {query &&
+                tasks
+                  .filter((t) =>
+                    normalize(t.text + ' ' + t.person + ' ' + t.state, data.aliases).includes(
+                      normalize(query.replace('status:', ''), data.aliases),
+                    ),
+                  )
+                  .map(taskRow)}
+              {results}
+            </div>
+          </div>
+        ),
+        'Tutup hari': (
+          <div className="stack">
+            <p>
+              {fmt(date)} · {done.length} selesai · {due.length} perlu dilanjutkan
+            </p>
+            {done.map(taskRow)}
+            {due.map((t) => (
+              <div key={t.id}>
+                {taskRow(t)}
+                <button
+                  className="soft"
+                  onClick={() => {
+                    update({
+                      tasks: tasks.map((x) => (x.id === t.id ? { ...x, due: shift(date, 1) } : x)),
+                    })
+                  }}
+                >
+                  Lanjut {fmt(shift(date, 1))}
+                </button>
+              </div>
+            ))}
+            <button className="primary" onClick={() => nav(4)}>
+              Tinjau rekap <ArrowRight />
             </button>
           </div>
-        ))}
-        <button className="primary" onClick={() => nav(4)}>
-          Tinjau rekap <ArrowRight />
-        </button>
-      </div>
-    ),
-    'Status penyimpanan': (
-      <div className="stack">
-        <p>
-          {saved}.{' '}
-          {saved === 'Versi bentrok'
-            ? 'Ada versi lebih baru di server. Unduh versi tab ini sebelum memuat data server.'
-            : saved === 'Tersimpan'
-              ? onlineJournal
-                ? 'Perubahan sudah masuk ke Supabase.'
-                : 'Perubahan sudah masuk ke jurnal lokal.'
-              : onlineJournal
-                ? 'Periksa koneksi. Unduh cadangan sebelum memuat ulang jika perubahan masih tertunda.'
-                : 'Jalankan Buka Jurnal.cmd bila server berhenti. Cadangkan sebelum menutup halaman.'}
-        </p>
-        <button onClick={doBackup}>
-          <Download />
-          Unduh salinan saya
-        </button>
-        {saved === 'Versi bentrok' && (
-          <button
-            onClick={() => {
-              backup(data)
-              takeServer().catch(() => notify('Server tidak terhubung'))
-            }}
-          >
-            Unduh dan buka versi server
-          </button>
-        )}
-      </div>
-    ),
-    'Opsi catatan': (
-      <div className="stack">
-        <label>
-          Tanggal catatan
-          <input
-            type="date"
-            value={note.date}
-            onChange={(e) => {
-              change({ date: e.target.value })
-              setDate(e.target.value || today)
-            }}
-          />
-        </label>
-        {note.kind === 'Mingguan' && (
-          <label>
-            Sampai
-            <input
-              type="date"
-              min={note.date}
-              value={note.end || ''}
-              onChange={(e) => change({ end: e.target.value })}
-            />
-          </label>
-        )}
-        <button className="row" onClick={() => create(date, 'Rapat')}>
-          <MessageSquareText />
-          Buat catatan rapat
-        </button>
-        <button
-          className="row"
-          onClick={() => {
-            change({ body: note.body + '\n## Keputusan\n- \n## Tindak lanjut\n- [ ] ', kind: 'Rapat' })
-            close()
-          }}
-        >
-          Tambahkan format rapat
-        </button>
-        <button
-          className="row"
-          onClick={() => {
-            change({
-              body:
-                note.body + '\n\n## Pencapaian\n- \n## Kendala\n- \n## Rencana\n- \n## Masukan tim\n- ',
-            })
-            close()
-          }}
-        >
-          Tambahkan format evaluasi
-        </button>
-        <button className="row" onClick={() => show('Riwayat')}>
-          <History />
-          Riwayat versi
-        </button>
-        <button
-          className="row"
-          onClick={() =>
-            download((note.date || 'Iseeyou') + '.txt', title(note) + '\n\n' + note.body, 'text/plain')
-          }
-        >
-          <Download />
-          Unduh TXT
-        </button>
-        <button className="row danger" onClick={remove}>
-          <Trash2 />
-          Pindah ke sampah
-        </button>
-      </div>
-    ),
-    Riwayat: (
-      <>
-        {!note.history?.length && <p>Belum ada versi sebelumnya.</p>}
-        {note.history?.map((h) => (
-          <details key={h.at}>
-            <summary>
-              {new Date(h.at).toLocaleString('id-ID')} · {h.title}
-            </summary>
-            <pre>{h.body}</pre>
+        ),
+        'Status penyimpanan': (
+          <div className="stack">
+            <p>
+              {saved}.{' '}
+              {saved === 'Versi bentrok'
+                ? 'Ada versi lebih baru di server. Unduh versi tab ini sebelum memuat data server.'
+                : saved === 'Tersimpan'
+                  ? onlineJournal
+                    ? 'Perubahan sudah masuk ke Supabase.'
+                    : 'Perubahan sudah masuk ke jurnal lokal.'
+                  : onlineJournal
+                    ? 'Periksa koneksi. Unduh cadangan sebelum memuat ulang jika perubahan masih tertunda.'
+                    : 'Jalankan Buka Jurnal.cmd bila server berhenti. Cadangkan sebelum menutup halaman.'}
+            </p>
+            <button onClick={doBackup}>
+              <Download />
+              Unduh salinan saya
+            </button>
+            {saved === 'Versi bentrok' && (
+              <button
+                onClick={() => {
+                  backup(data)
+                  takeServer().catch(() => notify('Server tidak terhubung'))
+                }}
+              >
+                Unduh dan buka versi server
+              </button>
+            )}
+          </div>
+        ),
+        'Opsi catatan': (
+          <div className="stack">
+            <label>
+              Tanggal catatan
+              <input
+                type="date"
+                value={note.date}
+                onChange={(e) => {
+                  change({ date: e.target.value })
+                  setDate(e.target.value || today)
+                }}
+              />
+            </label>
+            {note.kind === 'Mingguan' && (
+              <label>
+                Sampai
+                <input
+                  type="date"
+                  min={note.date}
+                  value={note.end || ''}
+                  onChange={(e) => change({ end: e.target.value })}
+                />
+              </label>
+            )}
+            <button className="row" onClick={() => create(date, 'Rapat')}>
+              <MessageSquareText />
+              Buat catatan rapat
+            </button>
             <button
-              className="soft"
+              className="row"
               onClick={() => {
-                change({ body: h.body, title: h.title })
+                change({
+                  body: note.body + '\n## Keputusan\n- \n## Tindak lanjut\n- [ ] ',
+                  kind: 'Rapat',
+                })
                 close()
               }}
             >
-              Pulihkan versi
+              Tambahkan format rapat
             </button>
-          </details>
-        ))}
-      </>
-    ),
-    Tugas: task && (
-      <form
-        className="stack"
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (task.text.trim()) saveTask(task)
-        }}
-      >
-        <label>
-          Pekerjaan
-          <textarea
-            autoFocus
-            required
-            value={task.text}
-            onChange={(e) => edit({ ...task, text: e.target.value })}
-          />
-        </label>
-        <div className="pair">
-          <label>
-            Status
-            {select(
-              task.state,
-              status,
-              (v) => edit({ ...task, state: v, done: v === 'Selesai' ? today : '' }),
-              'Status',
-            )}
-          </label>
-          <label>Proyek{select(task.tag, tags, (v) => edit({ ...task, tag: v }), 'Proyek')}</label>
-        </div>
-        <div className="pair">
-          <label>
-            Tanggal mulai
-            <input
-              type="date"
-              required
-              value={task.date}
-              onChange={(e) => edit({ ...task, date: e.target.value })}
-            />
-          </label>
-          <label>
-            {task.state === 'Selesai' ? 'Tanggal selesai' : waiting(task) ? 'Jadwal cek' : 'Tenggat'}
-            <input
-              type="date"
-              required={task.state === 'Selesai'}
-              value={task.state === 'Selesai' ? task.done || '' : task.due}
-              onChange={(e) =>
-                edit({ ...task, [task.state === 'Selesai' ? 'done' : 'due']: e.target.value })
+            <button
+              className="row"
+              onClick={() => {
+                change({
+                  body:
+                    note.body +
+                    '\n\n## Pencapaian\n- \n## Kendala\n- \n## Rencana\n- \n## Masukan tim\n- ',
+                })
+                close()
+              }}
+            >
+              Tambahkan format evaluasi
+            </button>
+            <button className="row" onClick={() => show('Riwayat')}>
+              <History />
+              Riwayat versi
+            </button>
+            <button
+              className="row"
+              onClick={() =>
+                download(
+                  (note.date || 'Iseeyou') + '.txt',
+                  title(note) + '\n\n' + note.body,
+                  'text/plain',
+                )
               }
-            />
-          </label>
-        </div>
-        <label>
-          PIC atau pihak yang ditunggu
-          <input value={task.person} onChange={(e) => edit({ ...task, person: e.target.value })} />
-        </label>
-        <label className="flex">
-          <input
-            type="checkbox"
-            checked={!!task.important}
-            onChange={(e) => edit({ ...task, important: e.target.checked })}
-          />
-          Berdampak besar
-        </label>
-        <label className="flex">
-          <input
-            type="checkbox"
-            checked={!!task.weekly}
-            onChange={(e) => edit({ ...task, weekly: e.target.checked })}
-          />
-          Ulangi 7 hari setelah selesai
-        </label>
-        {task.log && (
-          <details>
-            <summary>Riwayat tugas</summary>
-            {task.log.map((s, i) => (
-              <p key={i}>{s}</p>
+            >
+              <Download />
+              Unduh TXT
+            </button>
+            <button className="row danger" onClick={remove}>
+              <Trash2 />
+              Pindah ke sampah
+            </button>
+          </div>
+        ),
+        Riwayat: (
+          <>
+            {!note.history?.length && <p>Belum ada versi sebelumnya.</p>}
+            {note.history?.map((h) => (
+              <details key={h.at}>
+                <summary>
+                  {new Date(h.at).toLocaleString('id-ID')} · {h.title}
+                </summary>
+                <pre>{h.body}</pre>
+                <button
+                  className="soft"
+                  onClick={() => {
+                    change({ body: h.body, title: h.title })
+                    close()
+                  }}
+                >
+                  Pulihkan versi
+                </button>
+              </details>
             ))}
-          </details>
-        )}
-        {notes.some((n) => n.id === task.source) && (
-          <button type="button" onClick={() => source(task)}>
-            <Link2 />
-            Lihat sumber
-          </button>
-        )}
-        <button className="primary" disabled={!task.text.trim()}>
-          <Check />
-          Simpan tugas
-        </button>
-      </form>
-    ),
-    'Impor TXT': (
-      <div className="stack">
-        <p>
-          {unique.length} baru · {pending.length - unique.length} duplikat · {errors} gagal. Tanggal
-          kosong bisa diisi nanti. Periksa data sensitif sebelum menyimpan.
-        </p>
-        {pending.map((n, i) => (
-          <details key={n.id}>
-            <summary>
-              {duplicate(n, i) ? 'Duplikat · ' : ''}
-              {n.source} · {fmt(n.date)}
-            </summary>
-            <input
-              type="date"
-              value={n.date}
-              onChange={(e) => stage(pending.map((x) => (x === n ? { ...n, date: e.target.value } : x)))}
-            />
-            <textarea
-              value={n.body}
-              onChange={(e) => stage(pending.map((x) => (x === n ? { ...n, body: e.target.value } : x)))}
-            />
-            <button onClick={() => stage(pending.filter((x) => x !== n))}>Lewati</button>
-          </details>
-        ))}
-        <button
-          className="primary"
-          disabled={!unique.length}
-          onClick={() => {
-            update({ notes: [...unique, ...data.notes] })
-            stage([])
-            library('Semua proyek', 'Impor')
-          }}
-        >
-          Impor {unique.length} catatan
-        </button>
-      </div>
-    ),
-    Pulihkan: restore && (
-      <div className="stack">
-        <p>
-          Ganti isi jurnal dengan {restore.notes.length} catatan, {restore.tasks.length} tugas, dan{' '}
-          {restore.reports.length} laporan? Salinan lama akan diunduh terlebih dahulu.
-        </p>
-        <button
-          className="primary"
-          onClick={() => {
-            backup(data)
-            update(restore)
-            prepare(undefined)
-            go(today)
-          }}
-        >
-          Cadangkan dan pulihkan
-        </button>
-      </div>
-    ),
-  }
+          </>
+        ),
+        Tugas: task && (
+          <form
+            className="stack"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (task.text.trim()) saveTask(task)
+            }}
+          >
+            <label>
+              Pekerjaan
+              <textarea
+                autoFocus
+                required
+                value={task.text}
+                onChange={(e) => edit({ ...task, text: e.target.value })}
+              />
+            </label>
+            <div className="pair">
+              <label>
+                Status
+                {select(
+                  task.state,
+                  status,
+                  (v) => edit({ ...task, state: v, done: v === 'Selesai' ? today : '' }),
+                  'Status',
+                )}
+              </label>
+              <label>
+                Proyek{select(task.tag, tags, (v) => edit({ ...task, tag: v }), 'Proyek')}
+              </label>
+            </div>
+            <div className="pair">
+              <label>
+                Tanggal mulai
+                <input
+                  type="date"
+                  required
+                  value={task.date}
+                  onChange={(e) => edit({ ...task, date: e.target.value })}
+                />
+              </label>
+              <label>
+                {task.state === 'Selesai'
+                  ? 'Tanggal selesai'
+                  : waiting(task)
+                    ? 'Jadwal cek'
+                    : 'Tenggat'}
+                <input
+                  type="date"
+                  required={task.state === 'Selesai'}
+                  value={task.state === 'Selesai' ? task.done || '' : task.due}
+                  onChange={(e) =>
+                    edit({ ...task, [task.state === 'Selesai' ? 'done' : 'due']: e.target.value })
+                  }
+                />
+              </label>
+            </div>
+            <label>
+              PIC atau pihak yang ditunggu
+              <input
+                value={task.person}
+                onChange={(e) => edit({ ...task, person: e.target.value })}
+              />
+            </label>
+            <label className="flex">
+              <input
+                type="checkbox"
+                checked={!!task.important}
+                onChange={(e) => edit({ ...task, important: e.target.checked })}
+              />
+              Berdampak besar
+            </label>
+            <label className="flex">
+              <input
+                type="checkbox"
+                checked={!!task.weekly}
+                onChange={(e) => edit({ ...task, weekly: e.target.checked })}
+              />
+              Ulangi 7 hari setelah selesai
+            </label>
+            {task.log && (
+              <details>
+                <summary>Riwayat tugas</summary>
+                {task.log.map((s, i) => (
+                  <p key={i}>{s}</p>
+                ))}
+              </details>
+            )}
+            {notes.some((n) => n.id === task.source) && (
+              <button type="button" onClick={() => source(task)}>
+                <Link2 />
+                Lihat sumber
+              </button>
+            )}
+            <button className="primary" disabled={!task.text.trim()}>
+              <Check />
+              Simpan tugas
+            </button>
+          </form>
+        ),
+        'Impor TXT': (
+          <div className="stack">
+            <p>
+              {unique.length} baru · {pending.length - unique.length} duplikat · {errors} gagal.
+              Tanggal kosong bisa diisi nanti. Periksa data sensitif sebelum menyimpan.
+            </p>
+            {pending.map((n, i) => (
+              <details key={n.id}>
+                <summary>
+                  {duplicate(n, i) ? 'Duplikat · ' : ''}
+                  {n.source} · {fmt(n.date)}
+                </summary>
+                <input
+                  type="date"
+                  value={n.date}
+                  onChange={(e) =>
+                    stage(pending.map((x) => (x === n ? { ...n, date: e.target.value } : x)))
+                  }
+                />
+                <textarea
+                  value={n.body}
+                  onChange={(e) =>
+                    stage(pending.map((x) => (x === n ? { ...n, body: e.target.value } : x)))
+                  }
+                />
+                <button onClick={() => stage(pending.filter((x) => x !== n))}>Lewati</button>
+              </details>
+            ))}
+            <button
+              className="primary"
+              disabled={!unique.length}
+              onClick={() => {
+                update({ notes: [...unique, ...data.notes] })
+                stage([])
+                library('Semua proyek', 'Impor')
+              }}
+            >
+              Impor {unique.length} catatan
+            </button>
+          </div>
+        ),
+        Pulihkan: restore && (
+          <div className="stack">
+            <p>
+              Ganti isi jurnal dengan {restore.notes.length} catatan, {restore.tasks.length} tugas,
+              dan {restore.reports.length} laporan? Salinan lama akan diunduh terlebih dahulu.
+            </p>
+            <button
+              className="primary"
+              onClick={() => {
+                backup(data)
+                update(restore)
+                prepare(undefined)
+                go(today)
+              }}
+            >
+              Cadangkan dan pulihkan
+            </button>
+          </div>
+        ),
+      }
   const controls = (
     <>
       <input
@@ -1587,10 +1644,8 @@ function App({ initial }: { initial: Data }) {
   const navigation = (i: number) => {
     const I = icons[i]
     return (
-      <motion.button
+      <button
         key={i}
-        whileTap={reduce ? undefined : { scale: compact ? 0.91 : 0.97 }}
-        transition={{ type: 'spring', stiffness: 510, damping: 25 }}
         aria-current={page === i ? 'page' : undefined}
         aria-label={pages[i]}
         className={page === i && (i !== 2 || tag === 'Semua proyek') ? 'active' : ''}
@@ -1600,11 +1655,13 @@ function App({ initial }: { initial: Data }) {
         <span>{pages[i]}</span>
         {i === 2 && <small>{notes.length}</small>}
         {i === 3 && opened.length > 0 && <small>{opened.length}</small>}
-      </motion.button>
+      </button>
     )
   }
   return (
-    <div className={'shell ' + (focus ? 'focus ' : '') + (menu ? 'menu ' : '') + (slim ? 'slim' : '')}>
+    <div
+      className={'shell ' + (focus ? 'focus ' : '') + (menu ? 'menu ' : '') + (slim ? 'slim' : '')}
+    >
       {controls}
       {menu && <button aria-label="Tutup menu" className="scrim" onClick={() => toggle(false)} />}
       <aside>
@@ -1686,15 +1743,7 @@ function App({ initial }: { initial: Data }) {
             {saved} · Periksa sinkronisasi
           </button>
         )}
-        <motion.div
-          className="content"
-          key={page}
-          initial={
-            reduce ? false : { opacity: 0.68, x: compact ? direction * 22 : 0, y: compact ? 0 : 7 }
-          }
-          animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: compact ? 0.255 : 0.19, ease: [0.2, 0.75, 0.22, 1] }}
-        >
+        <div className="content" key={page} data-direction={direction}>
           {page === 0 ? (
             journal
           ) : page === 1 ? (
@@ -1746,21 +1795,14 @@ function App({ initial }: { initial: Data }) {
           ) : (
             settings
           )}
-        </motion.div>
+        </div>
       </main>
       <nav className="bottom" aria-label="Navigasi utama">
         {compact && page < 5 && (
           <div className="lensTrack" aria-hidden="true">
-            <motion.div
-              className="lens"
-              initial={false}
-              animate={{ x: page * 100 + '%' }}
-              transition={
-                reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 29, mass: 0.78 }
-              }
-            >
+            <div className="lens" style={{ transform: 'translate3d(' + page * 100 + '%, 0, 0)' }}>
               <i key={page} />
-            </motion.div>
+            </div>
           </div>
         )}
         {[0, 1, 2, 3, 4].map(navigation)}
