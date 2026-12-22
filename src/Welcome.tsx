@@ -17,7 +17,7 @@ export function Welcome({ profile, openJournal }: {
         <Lake full />
         <div className="entryTop">
           <a className="brand journalBrand" href="/" onClick={(e) => { e.preventDefault(); openJournal() }}>
-            <img width="36" height="36" src="/icon.svg" alt="" /> Iseeyou
+            <img width="36" height="36" src="/icon.svg" alt="" /> Journal
           </a>
           <SceneControls />
           <a className="entryGuideLink" href="#faq-title" onClick={(e) => {

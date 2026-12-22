@@ -1727,7 +1727,7 @@ function App({ initial }: { initial: Data }) {
             setWelcome(true)
             toggle(false)
           }}>
-            <img src="/icon.svg" alt="" width="36" /> Iseeyou
+            <img src="/icon.svg" alt="" width="36" /> Journal
           </a>
           <button className="mobile" onClick={() => toggle(false)}>
             <X />

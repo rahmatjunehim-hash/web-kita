@@ -11,8 +11,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Iseeyou • Jurnal pribadi',
-        short_name: 'Iseeyou',
+        name: 'Journal • Jurnal pribadi',
+        short_name: 'Journal',
         theme_color: '#11675c',
         background_color: '#f7f9f8',
         display: 'standalone',

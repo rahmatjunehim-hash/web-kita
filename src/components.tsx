@@ -150,7 +150,7 @@ export function Landing({ start, upload }: { start: () => void; upload: () => vo
       <div className="line">
         <div className="brand">
           <img width="40" src="/icon.svg" alt="" />
-          Iseeyou
+          Journal
         </div>
         <button onClick={start}>
           Buka jurnal <ArrowRight />

@@ -53,7 +53,7 @@ export function Login({
       <Lake full />
       <div className="entryTop">
         <a className="brand journalBrand" href="/" aria-label="Beranda jurnal">
-          <img width="36" height="36" src="/icon.svg" alt="" /> Iseeyou
+          <img width="36" height="36" src="/icon.svg" alt="" /> Journal
         </a>
         <SceneControls />
         <button type="button" aria-haspopup="dialog" onClick={() => help.current?.showModal()}>
