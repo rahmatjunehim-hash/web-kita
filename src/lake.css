@@ -261,7 +261,7 @@
     background: linear-gradient(90deg, #e8f4ed 0%, #e8f4edce 38%, transparent 68%);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .ridges,
   .birds,
   .passage,
@@ -276,14 +276,14 @@
     animation: sunBreath 9s ease-in-out infinite alternate;
   }
   .cloudBank {
-    animation: cloudSlide 24s linear infinite alternate;
+    animation: cloudSlide 13s linear infinite alternate;
   }
   .cloudBank.far {
-    animation-duration: 37s;
+    animation-duration: 22s;
     animation-delay: -10s;
   }
   .currentBand {
-    animation: waterSlide 7s ease-in-out infinite alternate;
+    animation: waterSlide 5s -2s ease-in-out infinite alternate;
   }
   .currentBand + .currentBand {
     animation-direction: alternate-reverse;
@@ -294,7 +294,7 @@
   }
   .birds {
     translate: var(--wind, 0px) var(--lift, 0px);
-    animation: crossSky 21s ease-in-out infinite alternate;
+    animation: crossSky 12s -3s ease-in-out infinite alternate;
   }
   .birds > div {
     animation: soar 3s ease-in-out infinite alternate;
@@ -309,10 +309,10 @@
     translate: var(--wind, 0px) 0;
   }
   .sailer {
-    animation: sailing 14s -3s ease-in-out infinite alternate;
+    animation: sailing 9s -2s ease-in-out infinite alternate;
   }
   .vessel {
-    animation: swell 3.1s ease-in-out infinite;
+    animation: swell 2.45s ease-in-out infinite;
   }
   .wake {
     animation: wake 2s ease-in-out infinite alternate;
@@ -334,7 +334,7 @@
       transform: translateY(1px) rotate(-3deg);
     }
     50% {
-      transform: translateY(-2px) rotate(3deg);
+      transform: translateY(-4px) rotate(4deg);
     }
   }
   @keyframes wake {
@@ -412,11 +412,6 @@
     36% {
       transform: rotate(39deg);
     }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .entry .entryTop .sceneControl {
-    display: none;
   }
 }
 
@@ -598,7 +593,7 @@
   background: linear-gradient(90deg, #fff, transparent);
   opacity: 0;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .starfield i {
     animation:
       stardrift 21s linear infinite alternate,
@@ -715,5 +710,276 @@
   .panorama[data-period='siang'] .solar {
     top: 26%;
     height: 13%;
+  }
+}
+/* The weather layers move as tiles. Raindrops don't need individual DOM nodes. */
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .solar {
+  opacity: 0.16;
+}
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .skyLayer {
+  background: linear-gradient(#456078, #91a8b8 55%, #bed3d3);
+}
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .cloudBank {
+  background:
+    radial-gradient(ellipse 23% 35% at 20% 20%, #334c64 5%, transparent 78%),
+    radial-gradient(ellipse 30% 32% at 55% 17%, #253e56 5%, transparent 72%),
+    radial-gradient(ellipse 19% 27% at 78% 30%, #344966 13%, transparent 80%),
+    radial-gradient(ellipse 29% 16% at 52% 51%, #c0ceda99, transparent);
+  opacity: 0.92;
+  animation-duration: 10s;
+}
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .cloudBank.far {
+  opacity: 0.65;
+  animation-duration: 17s;
+}
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .water {
+  background: linear-gradient(#8faebd, #527c90 54%, #38586d);
+}
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .sunTrail {
+  display: none;
+}
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .ridges {
+  filter: saturate(0.55) hue-rotate(21deg) brightness(0.88);
+}
+.lakeWorld[data-weather='rain'] .birds {
+  display: none;
+}
+.lakeWorld[data-weather='cloudy'] .cloudBank {
+  filter: drop-shadow(1px 7px 5px #42576b88);
+  opacity: 0.94;
+}
+.lakeWorld[data-weather='cloudy'] .solar {
+  opacity: 0.72;
+}
+.lakeWorld[data-period='malam']:is([data-weather='rain'], [data-weather='overcast'])
+  :is(.skyLayer, .water) {
+  filter: brightness(0.49);
+}
+.panorama:not([data-period='malam']):is([data-weather='rain'], [data-weather='overcast']):after {
+  background: linear-gradient(130deg, #dcecefe8, #e4f3f19e 36%, transparent 68%);
+}
+.rainfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.rainfall i {
+  position: absolute;
+  inset: -160px -70px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cpath stroke='%23e1f7ff' stroke-width='1.2' stroke-linecap='round' d='M12 7l-3 12M61 36l-2 8M119 12l-4 16M98 63l-3 12M27 82l-4 16M45 108l-2 8M138 108l-4 16M70 122l-4 16M30 47l-2 8M82 8l-3 12M108 95l-3 12'/%3E%3C/svg%3E")
+    repeat;
+  opacity: 0.46;
+  animation: shower 0.58s linear infinite;
+}
+.rainfall i + i {
+  background-size: 105px 105px;
+  opacity: 0.32;
+  animation: drizzle 0.75s linear infinite;
+}
+@keyframes shower {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 144px, 0);
+  }
+}
+@keyframes drizzle {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(105px);
+  }
+}
+.rainRings i {
+  position: absolute;
+  width: 44px;
+  height: 10px;
+  border: 1.2px solid #e1fbff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #fff3;
+  animation: dropRing 1.8s ease-out infinite;
+}
+.scene .rainRings i {
+  width: 21px;
+  height: 6px;
+}
+@keyframes dropRing {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.1);
+  }
+  77%,
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+.lakeWorld:is(.still, .sleeping) * {
+  animation-play-state: paused !important;
+}
+.lakeWorld.still * {
+  transition: none !important;
+}
+.entry .entryTop .weatherButton {
+  margin-left: auto;
+  margin-right: 6px;
+}
+.entry .entryTop .sceneControl {
+  margin-left: 0;
+}
+.skyControls {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  gap: 5px;
+}
+.skyControls button,
+.weatherSettings button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 28px;
+  border: 1px solid #ffffffba;
+  background: #f3fbfaaf;
+  color: #164c47;
+  backdrop-filter: blur(12px);
+  padding: 8px 12px;
+}
+.skyControls button:hover {
+  background: #fff;
+}
+.skyControls button svg,
+.weatherButton svg {
+  width: 18px;
+  height: 18px;
+}
+.skyControls .weatherButton span:empty {
+  display: none;
+}
+.weatherSheet {
+  padding: 0;
+  width: min(430px, 100%);
+  border-radius: 25px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.weatherSheet .pad {
+  gap: 15px;
+}
+.weatherSheet .line button {
+  width: 44px;
+  height: 44px;
+}
+.weatherSheet p,
+.weatherSheet h2 {
+  margin: 0;
+}
+.weatherSheet a {
+  color: var(--teal);
+  font-size: 13px;
+}
+.weatherNow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-radius: 18px;
+  background: var(--pale);
+  padding: 16px;
+}
+.weatherNow svg {
+  width: 29px;
+  height: 29px;
+}
+.weatherNow small {
+  display: block;
+  margin-top: 4px;
+}
+.weatherNow strong {
+  font-size: 18px;
+}
+.entry:has([data-period='malam']) .entryTop > .weatherButton {
+  background: #102846ad;
+  color: white;
+  border-color: #bddeff70;
+}
+@media (max-width: 840px) {
+  .skyControls {
+    top: 8px;
+    right: 8px;
+    gap: 3px;
+  }
+  .skyControls .weatherButton span,
+  .entry .weatherButton span {
+    display: none;
+  }
+  .entry .entryTop .weatherButton,
+  .skyControls button {
+    padding: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .banner .inside .jump {
+    max-width: calc(100% - 88px);
+  }
+  .weatherSheet {
+    margin: auto auto 0;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .panorama:not([data-period='malam']):is([data-weather='rain'], [data-weather='overcast']):after {
+    background: linear-gradient(#e5f4f86b, #edf6f5ab 31%, transparent 58%);
+  }
+}
+@media (max-width: 370px) {
+  .entry .entryTop > button[aria-haspopup] {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .banner .inside .jump {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+}
+/* Rounded, layered cloud banks remain distinct even on narrow screens. */
+.lakeWorld:is([data-weather='overcast'], [data-weather='rain']) .cloudBank:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 10% 8% at 28% 23%, #485f74 64%, transparent 73%),
+    radial-gradient(ellipse 14% 12% at 38% 20%, #485f74 63%, transparent 71%),
+    radial-gradient(ellipse 16% 10% at 48% 16%, #485f74 64%, transparent 72%),
+    radial-gradient(ellipse 12% 11% at 66% 18%, #42596e 60%, transparent 72%),
+    radial-gradient(ellipse 12% 8% at 77% 22%, #42596e 56%, transparent 72%),
+    linear-gradient(#435971 8%, transparent 24%);
+  opacity: 0.78;
+}
+.panorama:is([data-weather='rain'], [data-weather='overcast']) .cloudBank.far {
+  top: 7%;
+}
+@media (max-width: 840px) {
+  .lakeWorld.scene {
+    --sun: 68%;
+  }
+  .scene[data-period='malam'] .solar {
+    top: 26%;
+  }
+  .scene[data-period='siang'] .solar {
+    top: 26%;
+  }
+  .skyControls button {
+    backdrop-filter: none;
+  }
+  .skyControls .weatherButton {
+    background: #f6ffffc9;
+  }
+}
+@media (max-width: 370px) {
+  .entry .entryTop > button[aria-haspopup] {
+    min-width: 44px;
   }
 }

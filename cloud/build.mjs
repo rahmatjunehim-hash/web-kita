@@ -11,7 +11,7 @@ const headers = {
   'Referrer-Policy': 'no-referrer',
   'Content-Security-Policy':
     "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'",
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(self)',
   'X-Robots-Tag': 'noindex, nofollow',
 }
 writeFileSync(
@@ -33,7 +33,7 @@ writeFileSync(
 writeFileSync('.cloud/.vercelignore', '*.env*\n.private\n*.sqlite*\n*.txt\n*.log\n*.zip\n')
 await build({ build: { outDir: '.cloud/public', emptyOutDir: true } })
 const allowed =
-  /^(?:api\/(?:session|journal)\.mjs|lib\/(?:core|auth|database)\.mjs|(?:package|vercel)\.json|\.vercelignore|public\/(?:assets\/[\w.-]+\.(?:js|css)|index\.html|icon\.svg|lake\.svg|manifest\.webmanifest|registerSW\.js|sw\.js|workbox-[\w-]+\.js))$/
+  /^(?:api\/(?:session|journal|weather)\.mjs|lib\/(?:core|auth|database)\.mjs|(?:package|vercel)\.json|\.vercelignore|public\/(?:assets\/[\w.-]+\.(?:js|css)|index\.html|icon\.svg|lake\.svg|manifest\.webmanifest|registerSW\.js|sw\.js|workbox-[\w-]+\.js))$/
 const pass = existsSync('.private/Login Jurnal.txt')
   ? readFileSync('.private/Login Jurnal.txt', 'utf8').trim()
   : null

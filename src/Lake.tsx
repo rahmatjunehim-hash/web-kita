@@ -1,3 +1,4 @@
+import { useSky } from './Weather'
 import { memo, useLayoutEffect, useRef } from 'react'
 import { usePeriod } from './localTime'
 
@@ -66,20 +67,13 @@ function Boat() {
     </div>
   )
 }
-export const Lake = memo(function Lake({
-  full = false,
-  paused = false,
-}: {
-  full?: boolean
-  paused?: boolean
-}) {
+export const Lake = memo(function Lake({ full = false }: { full?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const period = usePeriod()
-  const stopped = full ? paused : localStorage.scenePaused === 'yes'
+  const { paused: stopped, kind } = useSky()
   useLayoutEffect(() => {
     const root = ref.current!,
       host = root.parentElement!
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const card = full ? host.querySelector<HTMLElement>(':scope > .card') : null
     const size = () => {
       if (!card) return
@@ -103,7 +97,7 @@ export const Lake = memo(function Lake({
     }
     let timer = 0
     const move = (e: PointerEvent) => {
-      if (stopped || reduced.matches) return
+      if (stopped) return
       const rect = root.getBoundingClientRect()
       const x = (e.clientX - rect.left) / rect.width,
         y = (e.clientY - rect.top) / rect.height
@@ -111,8 +105,7 @@ export const Lake = memo(function Lake({
       root.style.setProperty('--lift', (y - 0.5) * (full ? 14 : 7) + 'px')
     }
     function splash(e: PointerEvent) {
-      if (stopped || reduced.matches || (e.target as Element).closest('button,form,dialog,input,a'))
-        return
+      if (stopped || (e.target as Element).closest('button,form,dialog,input,a')) return
       move(e)
       const water = root.querySelector<HTMLElement>('.water')!,
         rect = water.getBoundingClientRect()
@@ -157,11 +150,12 @@ export const Lake = memo(function Lake({
     <div
       ref={ref}
       data-period={period}
+      data-weather={kind}
       className={'lakeWorld ' + (full ? 'panorama' : 'scene') + (stopped ? ' still' : '')}
       aria-hidden="true"
     >
       <div className="skyLayer">
-        {period === 'malam' && <Starfield />}
+        {period === 'malam' && kind !== 'rain' && kind !== 'overcast' && <Starfield />}
         <div className="solar" />
         <div className="cloudBank" />
         <div className="cloudBank far" />
@@ -205,10 +199,30 @@ export const Lake = memo(function Lake({
         ))}
         <div className="sunTrail" />
         <div className="touchWave" />
+        {kind === 'rain' && (
+          <div className="rainRings">
+            {Array.from({ length: 12 }, (_, i) => (
+              <i
+                key={i}
+                style={{
+                  left: ((i * 37 + 4) % 96) + '%',
+                  top: ((i * 23 + 13) % 88) + '%',
+                  animationDelay: -(i * 0.37) + 's',
+                }}
+              />
+            ))}
+          </div>
+        )}
       </div>
       <Shore side="west" />
       <Shore side="east" />
       <Boat />
+      {kind === 'rain' && (
+        <div className="rainfall">
+          <i />
+          <i />
+        </div>
+      )}
     </div>
   )
 })

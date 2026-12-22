@@ -27,6 +27,7 @@
 /cloud/api/*
 /cloud/lib/*
 !/cloud/api/session.mjs
+!/cloud/api/weather.mjs
 !/cloud/api/journal.mjs
 !/cloud/lib/database.mjs
 !/cloud/lib/auth.mjs

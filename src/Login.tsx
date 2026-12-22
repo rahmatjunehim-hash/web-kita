@@ -1,17 +1,8 @@
+import { SceneControls, useWeather } from './Weather'
 import { Lake } from './Lake'
 import { useToday } from './localTime'
 import { useRef, useState } from 'react'
-import {
-  LockKeyhole,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  BookOpen,
-  X,
-  ChevronDown,
-  Pause,
-  Play,
-} from 'lucide-react'
+import { LockKeyhole, Eye, EyeOff, ArrowRight, BookOpen, X, ChevronDown } from 'lucide-react'
 import { session } from './cloud'
 const guide = [
   [
@@ -38,28 +29,18 @@ const guide = [
 export function Login() {
   const today = useToday()
   const help = useRef<HTMLDialogElement>(null)
-  const [paused, pause] = useState(() => localStorage.scenePaused === 'yes')
+  useWeather()
   const [busy, set] = useState(false),
     [show, toggle] = useState(false),
     [message, error] = useState('')
   return (
-    <main className={'sign entry' + (paused ? ' paused' : '')}>
-      <Lake full paused={paused} />
+    <main className="sign entry">
+      <Lake full />
       <div className="entryTop">
         <div className="brand">
           <img width="36" height="36" src="/icon.svg" alt="" /> Iseeyou
         </div>
-        <button
-          type="button"
-          className="sceneControl"
-          aria-label={paused ? 'Putar animasi' : 'Jeda animasi'}
-          onClick={() => {
-            localStorage.scenePaused = paused ? 'no' : 'yes'
-            pause(!paused)
-          }}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
+        <SceneControls />
         <button type="button" aria-haspopup="dialog" onClick={() => help.current?.showModal()}>
           <BookOpen /> Panduan
         </button>

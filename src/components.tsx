@@ -1,3 +1,4 @@
+import { SceneControls, useSky } from './Weather'
 import { Lake } from './Lake'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
@@ -102,12 +103,13 @@ export function Calendar({
   )
 }
 export function Scenery({ children, animate = false }: { children: ReactNode; animate?: boolean }) {
+  const { paused } = useSky()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     // On phones the page transition already moves the scene. Avoid loading a scroll engine on tap.
     if (
       !animate ||
-      localStorage.scenePaused === 'yes' ||
+      paused ||
       matchMedia('(max-width: 840px), (prefers-reduced-motion: reduce)').matches
     )
       return
@@ -131,10 +133,13 @@ export function Scenery({ children, animate = false }: { children: ReactNode; an
       alive = false
       ctx?.revert()
     }
-  }, [animate])
+  }, [animate, paused])
   return (
     <div className="banner" ref={ref}>
       <Lake />
+      <div className="skyControls">
+        <SceneControls />
+      </div>
       <div className="inside">{children}</div>
     </div>
   )

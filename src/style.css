@@ -1214,7 +1214,7 @@ dialog[open] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.lakeWorld *),
   *::before,
   *::after {
     transition: none !important;

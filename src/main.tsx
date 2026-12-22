@@ -1,3 +1,4 @@
+import { SceneControls, useWeather } from './Weather'
 import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { usePeriod, useToday } from './localTime'
@@ -120,6 +121,7 @@ function App({ initial }: { initial: Data }) {
   }, [])
   const [data, setData] = useState(initial),
     current = useRef(data)
+  useWeather(data.profile?.city?.trim() || '')
   const ownerName = data.profile?.name || defaultName
   const position = (p: number) => (compact && p < 5 ? dock.indexOf(p) : p)
   const editProfile = () => {
@@ -1110,6 +1112,9 @@ function App({ initial }: { initial: Data }) {
   const settings = page === 5 && (
     <div className="stack">
       <h1>Pengaturan</h1>
+      <div className="weatherSettings flex wrap">
+        <SceneControls settings />
+      </div>
       <button className="card pad profileSummary" onClick={editProfile}>
         <Avatar name={ownerName} photo={data.profile?.photo} />
         <span className="grow">
