@@ -154,6 +154,41 @@
   border: 1px solid var(--line);
   border-radius: 20px;
 }
+.skyControls .weatherCard {
+  display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  width: 260px; height: auto; padding: 16px 18px; border-radius: 24px;
+  background: linear-gradient(135deg,#fffff5f5,#fff4f6f5); color: #214d3b;
+  border: 1px solid #ffffff; box-shadow: 0 8px 24px #163e3020;
+  text-align: left; backdrop-filter: blur(12px); font-size: 12px;
+}
+.weatherCardPlace { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 10px; }
+.skyControls .weatherCardPlace svg { width: 12px; height: 12px; }
+.weatherCardMain { display: flex; align-items: center; gap: 18px; }
+.weatherCardMain > span:last-child { display: grid; gap: 2px; }
+.weatherCardMain strong { font-size: 29px; letter-spacing: -.05em; line-height: 1.2; }
+.weatherCard small { font-size: 10px; font-weight: 400; }
+.weatherArt { display: grid; place-items: center; width: 66px; height: 56px; color: #85a6ad; filter: drop-shadow(0 4px 3px #244b3825); }
+.skyControls .weatherArt svg { width: 54px; height: 54px; stroke-width: 1.4; fill: #f7fdff; }
+.weatherArt.clear,.weatherArt.cloudy { color: #e6b754; }
+.weatherCardStats { display: flex; justify-content: space-between; border-top: 1px solid #dbe3d8; padding-top: 10px; gap: 12px; }
+.weatherCardStats > span { display: flex; align-items: center; gap: 7px; }
+.weatherCardStats > span > span { display: grid; gap: 2px; }
+.weatherCardStats > span:first-child > svg { color: #439bc9; }
+.weatherCardStats b { font-size: 11px; }
+.weatherCardSource { font-size: 9px; color: #7a8a74; }
+@media (min-width: 841px) {
+  .banner:has(.weatherCard) { min-height: 250px; }
+  .banner:has(.weatherCard) .inside { padding-right: 285px; }
+}
+@media (max-width: 840px) {
+  .banner:has(.weatherCard) { padding-bottom: 165px; }
+  .banner:has(.weatherCard) .skyControls { top: auto; bottom: 10px; left: 10px; right: 10px; align-items: flex-end; }
+  .skyControls .weatherCard { width: min(260px,100%); gap: 7px; padding: 12px 15px; border-radius: 20px; }
+  .weatherCardMain strong { font-size: 25px; }
+  .weatherArt { height: 36px; }
+  .skyControls .weatherArt svg { width: 40px; height: 40px; }
+  .weatherCardStats { padding-top: 7px; }
+}
 .weeklyPanel { overflow: hidden; }
 .weeklyToggle {
   width: 100%; justify-content: flex-start; padding: 12px 16px; gap: 12px;

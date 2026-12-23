@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { CloudSun, CloudRain, Cloud, MapPin, X } from 'lucide-react'
+import { CloudSun, CloudRain, Cloud, MapPin, X, Droplets, Wind, ChevronRight } from 'lucide-react'
 
 const labels = {
   none: 'Sesuai waktu',
@@ -19,6 +19,9 @@ type Sky = {
   message: string
   updated: number
   city: string
+  temperature?: number
+  humidity?: number
+  wind?: number
 }
 let sky: Sky = {
   kind: 'none',
@@ -70,7 +73,7 @@ async function request(body?: object) {
   if (!res.ok) throw Error('unavailable')
   const result = await res.json()
   if (!Object.hasOwn(labels, result.kind)) throw Error('invalid')
-  return result as { kind: Kind; updated?: number }
+  return result as { kind: Kind; updated?: number; temperature?: number; humidity?: number; wind?: number }
 }
 
 // Only a preference is saved here. The browser provides a fresh position on each update.
@@ -106,6 +109,9 @@ export function useWeather(city?: string, enabled = true) {
         if (tick !== seq) return
         change({
           kind: result.kind,
+          temperature: result.temperature,
+          humidity: result.humidity,
+          wind: result.wind,
           updated: result.updated || 0,
           message,
           source:
@@ -115,6 +121,9 @@ export function useWeather(city?: string, enabled = true) {
         if (tick !== seq) return
         change({
           kind: 'none',
+          temperature: undefined,
+          humidity: undefined,
+          wind: undefined,
           updated: 0,
           source: '',
           message:
@@ -152,14 +161,25 @@ export function useWeather(city?: string, enabled = true) {
     }
   }, [city, enabled])
 }
-export function SceneControls({ settings = false, showLocation = false }: { settings?: boolean; showLocation?: boolean }) {
+export function SceneControls({ settings = false, showLocation = false, card = false }: { settings?: boolean; showLocation?: boolean; card?: boolean }) {
   const s = useSky()
   const modal = useRef<HTMLDialogElement>(null)
   const Icon = s.kind === 'rain' ? CloudRain : s.kind === 'overcast' ? Cloud : CloudSun
   const title = s.busy ? 'Memeriksa cuaca…' : labels[s.kind]
   return (
     <>
-      <button
+      {card ? <button className="weatherCard" type="button" aria-label="Cuaca dan lokasi" onClick={() => modal.current?.showModal()}>
+        <span className="weatherCardPlace"><MapPin />{s.source === 'Lokasi perangkat' ? 'Lokasi perangkat' : s.city || 'Pilih lokasi'}<ChevronRight /></span>
+        <span className="weatherCardMain">
+          <span className={'weatherArt ' + s.kind}><Icon /></span>
+          <span><strong>{Number.isFinite(s.temperature) ? s.temperature!.toFixed(1) + '°C' : '—°C'}</strong><small>{s.busy ? 'Memperbarui…' : s.kind === 'none' ? 'Cuaca belum tersedia' : labels[s.kind]}</small></span>
+        </span>
+        <span className="weatherCardStats">
+          <span><Droplets /><span><b>{s.humidity ?? '—'}%</b><small>Kelembapan</small></span></span>
+          <span><Wind /><span><b>{s.wind ?? '—'} km/j</b><small>Angin</small></span></span>
+        </span>
+        <span className="weatherCardSource">Open-Meteo{s.updated ? ' · ' + new Date(s.updated).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : ''}</span>
+      </button> : <button
         type="button"
         className="weatherButton"
         title={title}
@@ -168,8 +188,8 @@ export function SceneControls({ settings = false, showLocation = false }: { sett
       >
         <Icon />
         <span>{settings ? 'Cuaca dan lokasi' : title}</span>
-      </button>
-      {showLocation && (
+      </button>}
+      {showLocation && !card && (
         <span className="weatherLocation" title={s.city ? 'Kota profil · ' + s.city : s.source || 'Kota belum diisi'}>
           <MapPin aria-hidden="true" />
           {s.city || (s.source === 'Lokasi perangkat' ? 'Lokasi perangkat' : 'Kota belum diisi')}

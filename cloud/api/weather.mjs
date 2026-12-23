@@ -46,10 +46,13 @@ async function forecast([latitude, longitude]) {
   const q = new URLSearchParams({
     latitude,
     longitude,
-    current: 'weather_code,precipitation,cloud_cover',
+    current: 'weather_code,precipitation,cloud_cover,temperature_2m,relative_humidity_2m,wind_speed_10m',
   })
   const data = await request('https://api.open-meteo.com/v1/forecast?' + q)
   const value = { kind: condition(data.current), updated: Date.now() }
+  for (const [name, field] of Object.entries({ temperature: 'temperature_2m', humidity: 'relative_humidity_2m', wind: 'wind_speed_10m' })) {
+    if (Number.isFinite(data.current[field])) value[name] = data.current[field]
+  }
   if (cache.size > 50) cache.clear()
   cache.set(id, value)
   return value
