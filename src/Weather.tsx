@@ -84,9 +84,22 @@ export function useWeather(city?: string, enabled = true) {
     let timer = 0,
       seq = 0,
       last = 0
-    async function load(device = sky.device) {
+    async function load(device = sky.device, force = false) {
       const tick = ++seq
       clearTimeout(timer)
+      const cacheKey = 'journal-weather-v2:' + (device ? 'device' : city || 'saved')
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null')
+        if (cached && Object.hasOwn(labels, cached.kind) && Number.isFinite(cached.temperature) &&
+            Date.now() - cached.updated >= 0 && Date.now() - cached.updated < interval) {
+          change({ ...cached, city: city?.trim() || sky.city, busy: false, device, message: '' })
+          if (!force) {
+            last = cached.updated
+            timer = window.setTimeout(resume, interval - (Date.now() - last) + 50)
+            return
+          }
+        }
+      } catch {}
       change({ busy: true, device, message: '' })
       let message = ''
       try {
@@ -117,6 +130,11 @@ export function useWeather(city?: string, enabled = true) {
           source:
             result.kind === 'none' ? '' : location ? 'Lokasi perangkat' : city || 'Kota profil',
         })
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({
+            ...result, source: sky.source,
+          }))
+        } catch {}
       } catch (e) {
         if (tick !== seq) return
         change({
@@ -143,7 +161,7 @@ export function useWeather(city?: string, enabled = true) {
       if (!document.hidden && Date.now() - last >= interval && !sky.busy) void load()
     }
     refresh = (device) => {
-      void load(device)
+      void load(device, true)
     }
     void load()
     document.addEventListener('visibilitychange', resume)
@@ -171,7 +189,11 @@ export function SceneControls({ settings = false, showLocation = false, card = f
       {card ? <button className="weatherCard" type="button" aria-label="Cuaca dan lokasi" onClick={() => modal.current?.showModal()}>
         <span className="weatherCardPlace"><MapPin />{s.source === 'Lokasi perangkat' ? 'Lokasi perangkat' : s.city || 'Pilih lokasi'}<ChevronRight /></span>
         <span className="weatherCardMain">
-          <span className={'weatherArt ' + s.kind}><Icon /></span>
+          <span className={'weatherSculpture ' + s.kind} aria-hidden="true">
+            {(s.kind === 'clear' || s.kind === 'cloudy') && <i className="weatherSun" />}
+            {s.kind !== 'clear' && <i className="weatherCloud" />}
+            {s.kind === 'rain' && <span className="weatherDrops"><i /><i /><i /></span>}
+          </span>
           <span><strong>{Number.isFinite(s.temperature) ? s.temperature!.toFixed(1) + '°C' : '—°C'}</strong><small>{s.busy ? 'Memperbarui…' : s.kind === 'none' ? 'Cuaca belum tersedia' : labels[s.kind]}</small></span>
         </span>
         <span className="weatherCardStats">

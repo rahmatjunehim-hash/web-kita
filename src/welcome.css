@@ -176,6 +176,36 @@
 .weatherCardStats > span:first-child > svg { color: #439bc9; }
 .weatherCardStats b { font-size: 11px; }
 .weatherCardSource { font-size: 9px; color: #7a8a74; }
+.weatherSculpture { position: relative; display: block; width: 66px; height: 58px; flex: none; }
+.weatherSun {
+  position: absolute; width: 31px; height: 31px; left: 9px; top: 5px; border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%,#fff5b7 0%,#ffdb65 45%,#f8b63e 85%);
+  box-shadow: 0 0 16px #ffd05a60,inset 0 1px 2px #fff9;
+  animation: weatherSunGlow 4s ease-in-out infinite alternate;
+}
+.weatherCloud {
+  position: absolute; left: 7px; top: 25px; width: 52px; height: 24px; border-radius: 20px;
+  background: linear-gradient(#fff 20%,#f4f8fb 57%,#cedee9);
+  box-shadow: inset 0 -1px 1px #abc3d3,0 5px 7px #658a9a35;
+  animation: weatherCloudFloat 3.5s ease-in-out infinite alternate;
+}
+.weatherCloud:before,.weatherCloud:after {
+  content: ''; position: absolute; border-radius: 50%; background: linear-gradient(130deg,#fff 30%,#f2f6fa);
+}
+.weatherCloud:before { width: 28px; height: 28px; left: 9px; top: -15px; }
+.weatherCloud:after { width: 23px; height: 23px; right: 3px; top: -8px; }
+.weatherSculpture.overcast .weatherCloud,.weatherSculpture.rain .weatherCloud { filter: brightness(.95); }
+.weatherSculpture.clear .weatherSun { left: 18px; top: 12px; width: 37px; height: 37px; }
+.weatherDrops { position: absolute; left: 18px; top: 47px; display: flex; gap: 10px; }
+.weatherDrops i { width: 3px; height: 8px; background: #69b7df; border-radius: 4px; animation: weatherDrop .95s ease-in infinite; }
+.weatherDrops i:nth-child(2) { animation-delay: .3s; }
+.weatherDrops i:nth-child(3) { animation-delay: .6s; }
+@keyframes weatherCloudFloat { from { transform: translateX(-2px); } to { transform: translateX(3px); } }
+@keyframes weatherSunGlow { from { transform: scale(.94); } to { transform: scale(1.05); } }
+@keyframes weatherDrop { from { transform: translateY(-2px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(7px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .weatherSun,.weatherCloud,.weatherDrops i { animation: none; }
+}
 @media (min-width: 841px) {
   .banner:has(.weatherCard) { min-height: 250px; }
   .banner:has(.weatherCard) .inside { padding-right: 285px; }
