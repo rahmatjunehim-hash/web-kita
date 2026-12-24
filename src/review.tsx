@@ -8,6 +8,10 @@ import {
   Save,
   ShieldCheck,
   CheckCircle2,
+  Presentation,
+  X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react'
 import {
   active,
@@ -207,14 +211,17 @@ export function Review({ data, notes, tasks, date, open, source, update, book, n
             </button>
           ))}
         </div>
-        <button className={meeting ? 'active' : ''} onClick={() => setMeeting(!meeting)}>
-          {meeting ? 'Tutup mode rapat' : 'Mode rapat'}
+        <button className={meeting ? 'meetingLaunch isOn' : 'meetingLaunch'} onClick={() => setMeeting(!meeting)}>
+          {meeting ? <X /> : <Presentation />}
+          {meeting ? 'Keluar dari mode rapat' : 'Mulai presentasi'}
         </button>
       </div>
-      {meeting && tab === 'Laporan' && <nav className="meetingNav" aria-label="Bagian presentasi">
+      {meeting && tab === 'Laporan' && <nav className="meetingNav card" aria-label="Bagian presentasi">
+        <button aria-label="Bagian sebelumnya" disabled={section === 0} onClick={() => setSection(Math.max(0, section - 1))}><ChevronLeft /></button>
         {['Ringkasan', 'Pencapaian', 'Kendala', 'Langkah berikutnya', 'Catatan'].map((label, i) =>
-          <button key={label} className={section === i ? 'active' : ''} onClick={() => setSection(i)}>{label}</button>
+          <button key={label} className={section === i ? 'active' : ''} aria-current={section === i ? 'step' : undefined} onClick={() => setSection(i)}><small>0{i + 1}</small>{label}</button>
         )}
+        <button aria-label="Bagian berikutnya" disabled={section === 4} onClick={() => setSection(Math.min(4, section + 1))}><ChevronRight /></button>
       </nav>}
       {b < a ? (
         <p>Periksa kembali rentang tanggal.</p>
