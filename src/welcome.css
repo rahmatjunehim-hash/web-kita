@@ -211,9 +211,11 @@
   .banner:has(.weatherCard) .inside { padding-right: 285px; }
 }
 @media (max-width: 840px) {
-  .banner:has(.weatherCard) { padding-bottom: 165px; }
-  .banner:has(.weatherCard) .skyControls { top: auto; bottom: 10px; left: 10px; right: 10px; align-items: flex-end; }
-  .skyControls .weatherCard { width: min(260px,100%); gap: 7px; padding: 12px 15px; border-radius: 20px; }
+  .banner:has(.weatherCard) { min-height: 370px; padding-bottom: 0; overflow: hidden; }
+  .banner:has(.weatherCard) .inside { min-height: 370px; padding: 18px 16px 188px; gap: 9px; align-items: flex-start; }
+  .banner:has(.weatherCard) .inside h1 { max-width: calc(100% - 8px); font-size: clamp(24px,7vw,30px); }
+  .banner:has(.weatherCard) .skyControls { top: auto; bottom: 10px; left: auto; right: 10px; align-items: flex-end; }
+  .skyControls .weatherCard { width: min(250px,calc(100vw - 48px)); gap: 6px; padding: 10px 13px; border-radius: 18px; }
   .weatherCardMain strong { font-size: 25px; }
   .weatherArt { height: 36px; }
   .skyControls .weatherArt svg { width: 40px; height: 40px; }
