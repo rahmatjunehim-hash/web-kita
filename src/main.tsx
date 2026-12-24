@@ -268,11 +268,20 @@ function App({ initial }: { initial: Data }) {
     return () => window.removeEventListener('keydown', keys)
   })
   useEffect(() => {
-    if (editor.current) {
-      const e = editor.current
-      e.style.height = 'auto'
-      e.style.height = Math.max(238, e.scrollHeight + 6) + 'px'
-    }
+    const e = editor.current
+    if (!e || page !== 0 || pretty) return
+    const top = window.scrollY
+    const start = e.selectionStart
+    const end = e.selectionEnd
+    const nextHeight = Math.max(238, e.scrollHeight + 6)
+    if (Math.abs(e.getBoundingClientRect().height - nextHeight) < 1) return
+    e.style.height = nextHeight + 'px'
+    // Android may scroll the document when a growing textarea changes height.
+    requestAnimationFrame(() => {
+      if (document.activeElement !== e) return
+      window.scrollTo({ top, behavior: 'instant' })
+      if (e.selectionStart !== start || e.selectionEnd !== end) e.setSelectionRange(start, end)
+    })
   }, [note.body, page, note.id, focus, pretty])
   useEffect(() => {
     if (mark && page === 0 && editor.current) {
