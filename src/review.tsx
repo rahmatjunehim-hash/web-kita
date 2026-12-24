@@ -42,7 +42,9 @@ export function Review({ data, notes, tasks, date, open, source, update, book, n
     [b, end] = useState(shift(monday(date), 6)),
     [type, set] = useState('Mingguan'),
     [tag, filter] = useState('Semua proyek'),
-    [tab, select] = useState('Laporan')
+    [tab, select] = useState('Laporan'),
+    [meeting, setMeeting] = useState(false),
+    [section, setSection] = useState(0)
   const key = a + '_' + b + '_' + tag
   const draft = data.drafts?.[key] ?? null
   const goalKey = monday(a) + '_' + tag
@@ -205,7 +207,15 @@ export function Review({ data, notes, tasks, date, open, source, update, book, n
             </button>
           ))}
         </div>
+        <button className={meeting ? 'active' : ''} onClick={() => setMeeting(!meeting)}>
+          {meeting ? 'Tutup mode rapat' : 'Mode rapat'}
+        </button>
       </div>
+      {meeting && tab === 'Laporan' && <nav className="meetingNav" aria-label="Bagian presentasi">
+        {['Ringkasan', 'Pencapaian', 'Kendala', 'Langkah berikutnya', 'Catatan'].map((label, i) =>
+          <button key={label} className={section === i ? 'active' : ''} onClick={() => setSection(i)}>{label}</button>
+        )}
+      </nav>}
       {b < a ? (
         <p>Periksa kembali rentang tanggal.</p>
       ) : tab === 'Tersimpan' ? (
@@ -366,17 +376,22 @@ export function Review({ data, notes, tasks, date, open, source, update, book, n
         </div>
       ) : (
         <>
-          <div className="card pad stack">
+          <div className={'card pad stack ' + (meeting ? 'meetingReport' : '')}>
             <div className="line wrap">
               <h2>Draf laporan</h2>
               <small>
                 {results.length} selesai · {stuck.length} hambatan · {ns.length} catatan
               </small>
             </div>
-            <p>
+            {!meeting && <p>
               Draf memuat tugas terkonfirmasi dan maksimal empat kutipan per bagian. Periksa baris
               [Tinjau] sebelum dibagikan.
-            </p>
+            </p>}
+            {meeting && <div className="meetingSummary">
+              <span>{fmt(a)} – {fmt(b)} · {tag}</span>
+              <h2>{['Ringkasan minggu', 'Pencapaian', 'Kendala', 'Langkah berikutnya', 'Catatan pendukung'][section]}</h2>
+              <p>{section === 0 ? ns.length + ' catatan · ' + results.length + ' tugas selesai · ' + stuck.length + ' hambatan' : text.split('\n\n')[section] || 'Belum ada catatan untuk bagian ini.'}</p>
+            </div>}
             <textarea
               aria-label="Draf laporan"
               className="report"
